@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOS | FallGuard+</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Prompt',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#eef7ff,#f8fffc);
+padding:25px;
+}
+
+.card{
+max-width:600px;
+margin:auto;
+background:#fff;
+border-radius:28px;
+padding:30px;
+box-shadow:0 20px 45px rgba(0,0,0,.12);
+}
+
+.icon{
+font-size:70px;
+text-align:center;
+}
+
+h1{
+text-align:center;
+color:#1976d2;
+margin-top:10px;
+}
+
+.desc{
+text-align:center;
+color:#666;
+margin:15px 0 30px;
+line-height:1.7;
+}
+
+.btn{
+display:block;
+width:100%;
+padding:18px;
+margin-top:15px;
+border-radius:18px;
+text-align:center;
+text-decoration:none;
+font-size:18px;
+font-weight:600;
+color:#fff;
+transition:.25s;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+}
+
+.red{
+background:#e53935;
+}
+
+.green{
+background:#2e7d32;
+}
+
+.blue{
+background:#1e88e5;
+}
+
+.back{
+background:#607d8b;
+}
+
+.note{
+margin-top:25px;
+padding:15px;
+border-radius:15px;
+background:#fff7e6;
+color:#795548;
+line-height:1.7;
+font-size:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="icon">🆘</div>
+
+<h1>ช่วยเหลือฉุกเฉิน (SOS)</h1>
+
+<p class="desc">
+หากผู้สูงอายุเกิดการหกล้ม หรือมีอาการผิดปกติ
+สามารถติดต่อขอความช่วยเหลือได้ทันที
+</p>
+
+<a class="btn red" href="tel:1669">
+🚑 โทร 1669
+</a>
+
+<a class="btn green" href="tel:0800000000">
+👨‍👩‍👧 โทรหาผู้ดูแล
+</a>
+
+<button class="btn blue" onclick="shareLocation()">
+📍 แชร์ตำแหน่งปัจจุบัน
+</button>
+
+<a class="btn back" href="index.html">
+⬅ กลับหน้าหลัก
+</a>
+
+<div class="note">
+<strong>คำแนะนำ</strong><br>
+หากผู้สูงอายุหมดสติ หายใจผิดปกติ หรือสงสัยกระดูกหัก
+ไม่ควรเคลื่อนย้าย และรีบโทร 1669 ทันที
+</div>
+
+</div>
+
+<script>
+
+function shareLocation(){
+
+if(!navigator.geolocation){
+alert("อุปกรณ์ไม่รองรับ GPS");
+return;
+}
+
+navigator.geolocation.getCurrentPosition(function(pos){
+
+const url="https://maps.google.com/?q="+pos.coords.latitude+","+pos.coords.longitude;
+
+if(navigator.share){
+
+navigator.share({
+title:"ตำแหน่งปัจจุบัน",
+text:url
+});
+
+}else{
+
+navigator.clipboard.writeText(url);
+alert("คัดลอกตำแหน่งแล้ว");
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

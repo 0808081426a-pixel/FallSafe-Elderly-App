@@ -925,3 +925,12 @@ font-weight:700;
         margin-top:8px;
     }
 }
+.card.red{
+    background:linear-gradient(145deg,#fff3f3,#ffdede);
+    border:2px solid #ffb3b3;
+}
+
+.card.red .icon{
+    background:#e5484d;
+    color:#fff;
+}
