@@ -706,142 +706,140 @@ font-weight:700;
     background:#e5484d;
     color:#fff;
 }
- /* ===== FallGuard+ Guide Popup : Mobile ===== */
+/* ===== FallGuard+ Guide Popup : Mobile ===== */
 @media (max-width:600px){
 
     .guide-modal{
-        padding:8px;
+        padding:6px;
         align-items:center;
         justify-content:center;
         overflow:hidden;
     }
 
     .guide-box{
-    width:92vw;
-    max-width:360px;
-    height:auto;
-    max-height:90vh;
+        width:94vw;
+        max-width:430px;
+        max-height:calc(100dvh - 12px);
+        overflow-y:auto;
+        border-radius:20px;
     }
 
-    /* ส่วนหัว */
+    /* ส่วนหัวให้กระชับ */
     .guide-head{
-        padding:12px 40px 10px 12px;
-        border-radius:22px 22px 0 0;
+        padding:9px 38px 8px 10px;
+        border-radius:20px 20px 0 0;
     }
 
     .guide-head .guide-emoji{
-        font-size:28px;
+        font-size:25px;
         line-height:1;
     }
 
     .guide-head h2{
-        margin:3px 0 2px;
-        font-size:18px;
-        line-height:1.25;
+        margin:2px 0;
+        font-size:17px;
+        line-height:1.2;
     }
 
     .guide-head p{
         margin:0;
-        font-size:11px;
+        font-size:10px;
     }
 
     .guide-close{
-        top:8px;
-        right:8px;
-        width:34px;
-        height:34px;
-        font-size:22px;
+        top:6px;
+        right:6px;
+        width:32px;
+        height:32px;
+        font-size:21px;
     }
 
-    /* เนื้อหา */
     .guide-content{
-        padding:6px;
+        padding:7px 8px 8px;
     }
 
-    /* 4 ขั้นตอน = 2 x 2 */
+    /* 4 ขั้นตอนเป็น 2 x 2 */
     .guide-steps{
         display:grid !important;
         grid-template-columns:1fr 1fr !important;
-        gap:6px !important;
+        gap:5px !important;
     }
 
     .guide-step{
         display:grid;
-        grid-template-columns:28px 1fr;
+        grid-template-columns:26px 1fr;
         align-items:center;
-        gap:5px;
+        gap:4px;
         min-height:48px;
         padding:5px;
-        border-radius:11px;
+        border-radius:10px;
     }
 
     .guide-number{
-        width:28px;
-        height:28px;
-        font-size:13px;
+        width:26px;
+        height:26px;
+        font-size:12px;
     }
 
     .guide-step h3{
         margin:0;
-        font-size:11px;
+        font-size:10.5px;
         line-height:1.15;
     }
 
     .guide-step p{
-        margin:2px 0 0;
-        font-size:8.5px;
+        margin:1px 0 0;
+        font-size:8px;
         line-height:1.15;
     }
 
-    /* วิดีโอแนวตั้ง */
+    /* วิดีโอแนวตั้ง — ปรับตามความสูงหน้าจอ */
     .guide-video{
-        margin:7px 0 0;
+        margin:5px 0 0;
         text-align:center;
     }
 
     .guide-video h3{
         margin:0 0 2px;
-        font-size:14px;
-        line-height:1.2;
+        font-size:13px;
+        line-height:1.15;
     }
 
     .guide-video-text{
-        margin:0 0 5px;
-        font-size:9.5px;
-        line-height:1.2;
+        margin:0 0 4px;
+        font-size:9px;
+        line-height:1.15;
     }
 
-   .guide-video video{
-    display:block;
-    width:100%;
-    max-width:105px;
-    height:auto;
-    aspect-ratio:9/16;
-    object-fit:contain;
-    margin:0 auto;
-    border-radius:12px;
-    background:#000;
-}
+    .guide-video video{
+        display:block;
+        height:clamp(150px, 27dvh, 220px);
+        width:auto;
+        max-width:100%;
+        aspect-ratio:9/16;
+        object-fit:contain;
+        margin:0 auto;
+        border-radius:9px;
+        background:#000;
+    }
 
-
-    /* ปุ่มล่าง */
     .guide-actions{
-        margin-top:7px;
+        margin-top:5px;
     }
 
     .guide-start{
-        min-height:38px;
-        font-size:14px;
+        min-height:36px;
+        font-size:13px;
     }
 
     .guide-check{
-        margin-top:5px;
+        margin-top:4px;
         gap:5px;
-        font-size:9.5px;
+        font-size:9px;
     }
 
     .guide-check input{
-        width:15px;
-        height:15px;
+        width:14px;
+        height:14px;
     }
 }
