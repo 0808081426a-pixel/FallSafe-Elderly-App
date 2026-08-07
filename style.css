@@ -934,3 +934,109 @@ font-weight:700;
     background:#e5484d;
     color:#fff;
 }
+@media (max-width:600px){
+
+  .guide-modal{
+    align-items:flex-start;
+    padding:6px;
+    overflow-y:auto;
+  }
+
+  .guide-box{
+    width:96vw;
+    max-height:95vh;
+    overflow-y:auto;
+    border-radius:20px;
+  }
+
+  .guide-head{
+    padding:10px 38px 8px 12px;
+  }
+
+  .guide-head .guide-emoji{
+    font-size:28px;
+  }
+
+  .guide-head h2{
+    font-size:18px;
+    margin:2px 0;
+  }
+
+  .guide-head p{
+    font-size:11px;
+    margin:0;
+  }
+
+  .guide-content{
+    padding:8px 10px 10px;
+  }
+
+  .guide-steps{
+    grid-template-columns:1fr 1fr !important;
+    gap:5px;
+  }
+
+  .guide-step{
+    grid-template-columns:28px 1fr;
+    gap:5px;
+    padding:6px;
+    min-height:62px;
+    border-radius:11px;
+  }
+
+  .guide-number{
+    width:28px;
+    height:28px;
+    font-size:13px;
+  }
+
+  .guide-step h3{
+    font-size:11px;
+    line-height:1.15;
+    margin:0;
+  }
+
+  .guide-step p{
+    font-size:9px;
+    line-height:1.2;
+    margin:2px 0 0;
+  }
+
+  .guide-video{
+    margin-top:6px;
+  }
+
+  .guide-video h3{
+    font-size:15px;
+    margin:0 0 2px;
+  }
+
+  .guide-video-text{
+    font-size:10px;
+    margin:0 0 4px;
+  }
+
+  .guide-video video{
+    display:block;
+    width:110px;
+    height:195px;
+    object-fit:cover;
+    margin:0 auto;
+    border-radius:10px;
+    background:#000;
+  }
+
+  .guide-actions{
+    margin-top:6px;
+  }
+
+  .guide-start{
+    min-height:38px;
+    font-size:15px;
+  }
+
+  .guide-check{
+    font-size:10px;
+    margin-top:5px;
+  }
+}
