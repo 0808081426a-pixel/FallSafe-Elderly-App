@@ -131,100 +131,6 @@ margin:20px;
 font-size:28px;
 font-weight:700;
 }
-.guide-popup{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.55);
-    z-index:99999;
-    align-items:center;
-    justify-content:center;
-    padding:18px;
-}
-
-.guide-box{
-    width:100%;
-    max-width:520px;
-    max-height:90vh;
-    overflow-y:auto;
-    background:white;
-    border-radius:26px;
-    padding:25px;
-    box-shadow:0 15px 40px rgba(0,0,0,.2);
-}
-
-.guide-icon{
-    font-size:52px;
-    text-align:center;
-}
-
-.guide-box h2{
-    text-align:center;
-    font-size:28px;
-    color:#146c94;
-    margin:10px 0;
-}
-
-.guide-intro{
-    font-size:20px;
-    line-height:1.6;
-    text-align:center;
-    margin-bottom:20px;
-}
-
-.guide-step{
-    display:flex;
-    align-items:flex-start;
-    gap:14px;
-    background:#eef9ff;
-    border-radius:18px;
-    padding:16px;
-    margin-bottom:12px;
-}
-
-.guide-step span{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    min-width:42px;
-    height:42px;
-    border-radius:50%;
-    background:#3da9fc;
-    color:white;
-    font-size:22px;
-    font-weight:700;
-}
-
-.guide-step p{
-    font-size:20px;
-    line-height:1.55;
-    margin:3px 0 0;
-}
-
-.dont-show-label{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-size:19px;
-    margin:20px 0;
-}
-
-.dont-show-label input{
-    width:24px;
-    height:24px;
-}
-
-.guide-button{
-    width:100%;
-    min-height:62px;
-    border:none;
-    border-radius:18px;
-    background:linear-gradient(135deg,#3da9fc,#39c99b);
-    color:white;
-    font-size:23px;
-    font-weight:700;
-    cursor:pointer;
-}
 .step-menu{
     width:90%;
     max-width:760px;
@@ -669,33 +575,6 @@ font-weight:700;
 .environment-guide:hover{
     transform:translateY(-2px);
 }
-.guide-video{
-    margin-top:20px;
-    text-align:center;
-}
-
-.guide-video h3{
-    color:#0b5fa5;
-    margin-bottom:8px;
-}
-
-.guide-video-text{
-    color:#666;
-    font-size:15px;
-    margin-bottom:12px;
-}
-
-.guide-video video{
-    display:block;
-    width:100%;
-    max-width:280px;
-    height:auto;
-    aspect-ratio:9/16;
-    object-fit:contain;
-    margin:0 auto;
-    border-radius:16px;
-    background:#000;
-}
 
 .card.red{
     background:linear-gradient(145deg,#fff3f3,#ffdede);
@@ -706,275 +585,302 @@ font-weight:700;
     background:#e5484d;
     color:#fff;
 }
-/* ===== FallGuard+ Guide Popup : Mobile ===== */
-@media (max-width:600px){
 
+/* =======================================================
+   FallGuard+ Guide Popup — CLEAN RESPONSIVE VERSION
+   ใช้ชุดนี้ชุดเดียวสำหรับ Popup แนะนำการใช้งาน
+======================================================= */
+
+.guide-modal{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    background:rgba(8,26,43,.68);
+    backdrop-filter:blur(7px);
+}
+
+.guide-modal.open{
+    display:flex;
+}
+
+.guide-box{
+    width:min(94vw,720px);
+    max-height:92dvh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    background:#fff;
+    border-radius:30px;
+    box-shadow:0 26px 80px rgba(0,0,0,.30);
+}
+
+.guide-head{
+    position:relative;
+    padding:24px 56px 20px;
+    text-align:center;
+    color:#fff;
+    background:linear-gradient(135deg,#278ff1,#43c8d5,#4fd3a4);
+    border-radius:30px 30px 0 0;
+}
+
+.guide-head .guide-emoji{
+    font-size:46px;
+    line-height:1.1;
+}
+
+.guide-head h2{
+    margin:8px 0 4px;
+    font-size:30px;
+    line-height:1.25;
+}
+
+.guide-head p{
+    margin:0;
+    font-size:17px;
+    opacity:.96;
+}
+
+.guide-close{
+    position:absolute;
+    top:14px;
+    right:14px;
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:50%;
+    background:rgba(255,255,255,.9);
+    color:#23445f;
+    font-size:28px;
+    line-height:1;
+    cursor:pointer;
+}
+
+.guide-content{
+    width:100%;
+    padding:18px;
+}
+
+.guide-steps{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+
+.guide-step{
+    min-width:0;
+    display:grid;
+    grid-template-columns:42px minmax(0,1fr);
+    align-items:center;
+    gap:10px;
+    padding:14px;
+    background:#f5fbff;
+    border:1px solid #d9edf8;
+    border-radius:18px;
+}
+
+.guide-number{
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    color:#fff;
+    font-size:18px;
+    font-weight:700;
+    background:linear-gradient(135deg,#2a9be8,#42cfaa);
+}
+
+.guide-step h3{
+    margin:0;
+    color:#174f78;
+    font-size:18px;
+    line-height:1.25;
+}
+
+.guide-step p{
+    margin:3px 0 0;
+    color:#5f7486;
+    font-size:13px;
+    line-height:1.35;
+}
+
+.guide-video{
+    width:100%;
+    margin:14px 0 0;
+    text-align:center;
+}
+
+.guide-video h3{
+    margin:0 0 3px;
+    color:#174f78;
+    font-size:18px;
+}
+
+.guide-video-text{
+    margin:0 0 8px;
+    color:#647787;
+    font-size:13px;
+}
+
+.guide-video video{
+    display:block;
+    width:132px;
+    height:235px;
+    max-width:100%;
+    margin:0 auto;
+    border-radius:13px;
+    background:#000;
+    object-fit:cover;
+}
+
+.guide-actions{
+    width:100%;
+    margin-top:12px;
+}
+
+.guide-start{
+    width:100%;
+    min-height:48px;
+    border:0;
+    border-radius:16px;
+    color:#fff;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(135deg,#35c69e,#1599e5);
+}
+
+.guide-check{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    margin-top:9px;
+    color:#607487;
+    font-size:13px;
+}
+
+.guide-check input{
+    width:18px;
+    height:18px;
+}
+
+@media (max-width:600px){
     .guide-modal{
-        padding:6px;
+        padding:8px;
         align-items:center;
-        justify-content:center;
         overflow:hidden;
     }
 
     .guide-box{
         width:94vw;
-        max-width:430px;
-        max-height:calc(100dvh - 12px);
-        overflow-y:auto;
-        border-radius:20px;
+        max-width:420px;
+        max-height:94dvh;
+        border-radius:22px;
     }
 
-    /* ส่วนหัวให้กระชับ */
     .guide-head{
-        padding:9px 38px 8px 10px;
-        border-radius:20px 20px 0 0;
+        padding:11px 40px 9px 12px;
+        border-radius:22px 22px 0 0;
     }
 
     .guide-head .guide-emoji{
-        font-size:25px;
-        line-height:1;
+        font-size:27px;
     }
 
     .guide-head h2{
         margin:2px 0;
-        font-size:17px;
-        line-height:1.2;
+        font-size:18px;
+        line-height:1.18;
     }
 
     .guide-head p{
-        margin:0;
-        font-size:10px;
+        font-size:11px;
     }
 
     .guide-close{
-        top:6px;
-        right:6px;
-        width:32px;
-        height:32px;
-        font-size:21px;
+        top:7px;
+        right:7px;
+        width:33px;
+        height:33px;
+        font-size:22px;
     }
 
     .guide-content{
-        padding:7px 8px 8px;
+        padding:8px 9px 9px;
     }
 
-    /* 4 ขั้นตอนเป็น 2 x 2 */
     .guide-steps{
-        display:grid !important;
-        grid-template-columns:1fr 1fr !important;
-        gap:5px !important;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:6px;
     }
 
     .guide-step{
-        display:grid;
-        grid-template-columns:26px 1fr;
-        align-items:center;
-        gap:4px;
-        min-height:48px;
-        padding:5px;
-        border-radius:10px;
+        grid-template-columns:28px minmax(0,1fr);
+        gap:5px;
+        min-height:59px;
+        padding:6px;
+        border-radius:11px;
     }
 
     .guide-number{
-        width:26px;
-        height:26px;
-        font-size:12px;
+        width:28px;
+        height:28px;
+        font-size:13px;
     }
 
     .guide-step h3{
-        margin:0;
-        font-size:10.5px;
-        line-height:1.15;
+        font-size:11px;
+        line-height:1.16;
     }
 
     .guide-step p{
-        margin:1px 0 0;
-        font-size:8px;
-        line-height:1.15;
+        margin-top:2px;
+        font-size:8.5px;
+        line-height:1.18;
     }
 
-    /* วิดีโอแนวตั้ง — ปรับตามความสูงหน้าจอ */
     .guide-video{
-        margin:5px 0 0;
-        text-align:center;
+        margin-top:7px;
     }
 
     .guide-video h3{
-        margin:0 0 2px;
-        font-size:13px;
-        line-height:1.15;
+        margin-bottom:2px;
+        font-size:14px;
     }
 
     .guide-video-text{
-        margin:0 0 4px;
-        font-size:9px;
-        line-height:1.15;
+        margin-bottom:5px;
+        font-size:9.5px;
     }
 
     .guide-video video{
-        display:block;
-        height:clamp(150px, 27dvh, 220px);
-        width:auto;
-        max-width:100%;
-        aspect-ratio:9/16;
-        object-fit:contain;
-        margin:0 auto;
-        border-radius:9px;
-        background:#000;
+        width:104px;
+        height:185px;
+        border-radius:10px;
     }
 
     .guide-actions{
-        margin-top:5px;
+        margin-top:7px;
     }
 
     .guide-start{
-        min-height:36px;
-        font-size:13px;
+        min-height:38px;
+        border-radius:12px;
+        font-size:14px;
     }
 
     .guide-check{
-        margin-top:4px;
         gap:5px;
-        font-size:9px;
+        margin-top:5px;
+        font-size:9.5px;
     }
 
     .guide-check input{
         width:14px;
         height:14px;
     }
-}
-/* ===== FIX GUIDE POPUP ON MOBILE ===== */
-@media (max-width:600px){
-
-  .guide-modal{
-    position:fixed;
-    inset:0;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:10px;
-    overflow:hidden;
-  }
-
-  .guide-modal.open{
-    display:flex;
-  }
-
-  .guide-box{
-    width:94vw !important;
-    max-width:420px !important;
-    max-height:92vh !important;
-    height:auto !important;
-    overflow-y:auto !important;
-    overflow-x:hidden !important;
-    margin:0 auto !important;
-    border-radius:22px !important;
-  }
-
-  .guide-head{
-    padding:12px 40px 10px 12px !important;
-  }
-
-  .guide-head .guide-emoji{
-    font-size:28px !important;
-  }
-
-  .guide-head h2{
-    font-size:18px !important;
-    margin:3px 0 !important;
-    line-height:1.25 !important;
-  }
-
-  .guide-head p{
-    font-size:11px !important;
-    margin:0 !important;
-  }
-
-  .guide-content{
-    width:100% !important;
-    padding:10px !important;
-    box-sizing:border-box !important;
-  }
-
-  .guide-steps{
-    width:100% !important;
-    display:grid !important;
-    grid-template-columns:1fr 1fr !important;
-    gap:6px !important;
-  }
-
-  .guide-step{
-    width:100% !important;
-    min-width:0 !important;
-    display:grid !important;
-    grid-template-columns:30px 1fr !important;
-    gap:6px !important;
-    align-items:center !important;
-    padding:7px !important;
-    min-height:66px !important;
-    border-radius:12px !important;
-  }
-
-  .guide-number{
-    width:30px !important;
-    height:30px !important;
-    font-size:13px !important;
-  }
-
-  .guide-step h3{
-    font-size:11px !important;
-    margin:0 !important;
-    line-height:1.2 !important;
-  }
-
-  .guide-step p{
-    font-size:9px !important;
-    margin:2px 0 0 !important;
-    line-height:1.2 !important;
-  }
-
-  .guide-video{
-    width:100% !important;
-    margin:8px 0 0 !important;
-    text-align:center !important;
-  }
-
-  .guide-video h3{
-    font-size:15px !important;
-    margin:0 0 3px !important;
-  }
-
-  .guide-video-text{
-    font-size:10px !important;
-    margin:0 0 5px !important;
-  }
-
-  .guide-video video{
-    display:block !important;
-    width:110px !important;
-    height:196px !important;
-    max-width:110px !important;
-    max-height:196px !important;
-    aspect-ratio:9/16 !important;
-    object-fit:cover !important;
-    margin:0 auto !important;
-    border-radius:10px !important;
-    background:#000 !important;
-  }
-
-  .guide-actions{
-    width:100% !important;
-    margin-top:8px !important;
-  }
-
-  .guide-start{
-    width:100% !important;
-    min-height:40px !important;
-    font-size:15px !important;
-  }
-
-  .guide-check{
-    margin-top:6px !important;
-    font-size:10px !important;
-  }
 }
