@@ -45,6 +45,41 @@
 .guide-start{width:100%;min-height:58px;border:0;border-radius:999px;background:linear-gradient(90deg,#268df8,#38c9ca,#42d49b);color:#fff;font:700 21px "Prompt",sans-serif;cursor:pointer;box-shadow:0 10px 23px rgba(44,165,202,.27)}
 .guide-check{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;color:#5c7082;font-size:15px;cursor:pointer}
 .guide-check input{width:19px;height:19px;accent-color:#218ee8}
+
+.guide-video{
+    margin-top:18px;
+    text-align:center;
+}
+
+.guide-video h3{
+    margin:0;
+    font-size:20px;
+    color:#174b76;
+}
+
+.guide-video-text{
+    margin:4px 0 14px;
+    font-size:14px;
+    color:#61758a;
+}
+
+#guideVideo{
+    display:block;
+    margin:0 auto;
+    width:220px;
+    max-width:72vw;
+    aspect-ratio:9/16;
+    object-fit:cover;
+    border-radius:18px;
+    background:#000;
+    box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+
+@media(max-width:430px){
+    #guideVideo{
+        width:190px;
+    }
+}
 @media(max-width:570px){
   .guide-box{border-radius:24px}
   .guide-head{padding:24px 18px 19px;border-radius:24px 24px 0 0}
