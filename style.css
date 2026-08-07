@@ -934,109 +934,179 @@ font-weight:700;
     background:#e5484d;
     color:#fff;
 }
+ /* ===== FallGuard+ Guide Popup : Mobile ===== */
 @media (max-width:600px){
 
-  .guide-modal{
-    align-items:flex-start;
-    padding:6px;
-    overflow-y:auto;
-  }
+    .guide-modal{
+        padding:8px;
+        align-items:center;
+        justify-content:center;
+        overflow:hidden;
+    }
 
-  .guide-box{
-    width:96vw;
-    max-height:95vh;
-    overflow-y:auto;
-    border-radius:20px;
-  }
+    .guide-box{
+        width:94vw;
+        max-width:430px;
+        height:auto;
+        max-height:96vh;
+        overflow-y:auto;
+        border-radius:22px;
+    }
 
-  .guide-head{
-    padding:10px 38px 8px 12px;
-  }
+    /* ส่วนหัว */
+    .guide-head{
+        padding:12px 40px 10px 12px;
+        border-radius:22px 22px 0 0;
+    }
 
-  .guide-head .guide-emoji{
-    font-size:28px;
-  }
+    .guide-head .guide-emoji{
+        font-size:28px;
+        line-height:1;
+    }
 
-  .guide-head h2{
-    font-size:18px;
-    margin:2px 0;
-  }
+    .guide-head h2{
+        margin:3px 0 2px;
+        font-size:18px;
+        line-height:1.25;
+    }
 
-  .guide-head p{
-    font-size:11px;
-    margin:0;
-  }
+    .guide-head p{
+        margin:0;
+        font-size:11px;
+    }
 
-  .guide-content{
-    padding:8px 10px 10px;
-  }
+    .guide-close{
+        top:8px;
+        right:8px;
+        width:34px;
+        height:34px;
+        font-size:22px;
+    }
 
-  .guide-steps{
-    grid-template-columns:1fr 1fr !important;
-    gap:5px;
-  }
+    /* เนื้อหา */
+    .guide-content{
+        padding:9px 10px 10px;
+    }
 
-  .guide-step{
-    grid-template-columns:28px 1fr;
-    gap:5px;
-    padding:6px;
-    min-height:62px;
-    border-radius:11px;
-  }
+    /* 4 ขั้นตอน = 2 x 2 */
+    .guide-steps{
+        display:grid !important;
+        grid-template-columns:1fr 1fr !important;
+        gap:6px !important;
+    }
 
-  .guide-number{
-    width:28px;
-    height:28px;
-    font-size:13px;
-  }
+    .guide-step{
+        display:grid;
+        grid-template-columns:28px 1fr;
+        align-items:center;
+        gap:5px;
+        min-height:58px;
+        padding:6px;
+        border-radius:11px;
+    }
 
-  .guide-step h3{
-    font-size:11px;
-    line-height:1.15;
-    margin:0;
-  }
+    .guide-number{
+        width:28px;
+        height:28px;
+        font-size:13px;
+    }
 
-  .guide-step p{
-    font-size:9px;
-    line-height:1.2;
-    margin:2px 0 0;
-  }
+    .guide-step h3{
+        margin:0;
+        font-size:11px;
+        line-height:1.15;
+    }
 
-  .guide-video{
-    margin-top:6px;
-  }
+    .guide-step p{
+        margin:2px 0 0;
+        font-size:8.5px;
+        line-height:1.15;
+    }
 
-  .guide-video h3{
-    font-size:15px;
-    margin:0 0 2px;
-  }
+    /* วิดีโอแนวตั้ง */
+    .guide-video{
+        margin:7px 0 0;
+        text-align:center;
+    }
 
-  .guide-video-text{
-    font-size:10px;
-    margin:0 0 4px;
-  }
+    .guide-video h3{
+        margin:0 0 2px;
+        font-size:14px;
+        line-height:1.2;
+    }
 
-  .guide-video video{
-    display:block;
-    width:110px;
-    height:195px;
-    object-fit:cover;
-    margin:0 auto;
-    border-radius:10px;
-    background:#000;
-  }
+    .guide-video-text{
+        margin:0 0 5px;
+        font-size:9.5px;
+        line-height:1.2;
+    }
 
-  .guide-actions{
-    margin-top:6px;
-  }
+    .guide-video video{
+        display:block;
+        width:105px !important;
+        height:187px !important;
+        max-width:none !important;
+        max-height:none !important;
+        aspect-ratio:9/16;
+        object-fit:cover;
+        margin:0 auto;
+        border-radius:10px;
+        background:#000;
+    }
 
-  .guide-start{
-    min-height:38px;
-    font-size:15px;
-  }
+    /* ปุ่มล่าง */
+    .guide-actions{
+        margin-top:7px;
+    }
 
-  .guide-check{
-    font-size:10px;
-    margin-top:5px;
-  }
+    .guide-start{
+        min-height:38px;
+        font-size:14px;
+    }
+
+    .guide-check{
+        margin-top:5px;
+        gap:5px;
+        font-size:9.5px;
+    }
+
+    .guide-check input{
+        width:15px;
+        height:15px;
+    }
+}  
+
+    .guide-video video{
+        display:block;
+        width:105px !important;
+        height:187px !important;
+        max-width:none !important;
+        max-height:none !important;
+        aspect-ratio:9/16;
+        object-fit:cover;
+        margin:0 auto;
+        border-radius:10px;
+        background:#000;
+    }
+
+    /* ปุ่มล่าง */
+    .guide-actions{
+        margin-top:7px;
+    }
+
+    .guide-start{
+        min-height:38px;
+        font-size:14px;
+    }
+
+    .guide-check{
+        margin-top:5px;
+        gap:5px;
+        font-size:9.5px;
+    }
+
+    .guide-check input{
+        width:15px;
+        height:15px;
+    }
 }
