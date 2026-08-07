@@ -92,6 +92,40 @@
 
 @media(max-width:760px){.hero-content{grid-template-columns:1fr}.elders{display:none}.start-card{grid-template-columns:1fr}.clip{min-height:155px;font-size:85px}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:430px){.hero{padding-bottom:82px}.brand{font-size:28px}.hero h1{font-size:43px}.hero h2{font-size:22px}.hero p{font-size:17px}.container{margin-top:-48px}.start-card{padding:21px}.start-row{grid-template-columns:56px 1fr;gap:12px}.start-icon{width:56px;height:56px;font-size:29px}.start-card h3{font-size:24px}.start-card p{font-size:16px}.start-btn{min-width:100%;font-size:21px}.grid{grid-template-columns:1fr 1fr;gap:12px}.card{min-height:205px;padding:19px 12px}.card h3{font-size:18px}.card p{font-size:14px}.icon{width:62px;height:62px;font-size:30px}}
+.speak-page-btn{
+    position:fixed;
+    right:18px;
+    bottom:95px;
+    z-index:9998;
+
+    border:0;
+    border-radius:999px;
+
+    padding:12px 18px;
+
+    background:#167fc8;
+    color:#fff;
+
+    font-family:"Prompt",sans-serif;
+    font-size:16px;
+    font-weight:600;
+
+    box-shadow:0 6px 18px rgba(0,0,0,.18);
+    cursor:pointer;
+}
+
+.speak-page-btn:active{
+    transform:scale(.97);
+}
+
+@media(max-width:600px){
+    .speak-page-btn{
+        right:12px;
+        bottom:88px;
+        padding:10px 14px;
+        font-size:14px;
+    }
+}
 </style>
 </head>
 <body>
@@ -255,6 +289,67 @@ window.addEventListener("DOMContentLoaded", function(){
   }
 });
 </script>
+<button id="speakPageBtn" class="speak-page-btn" type="button">
+  🔊 ฟังข้อความ
+</button>
 
+<script>
+const speakPageBtn = document.getElementById("speakPageBtn");
+
+function getPageText() {
+  const clone = document.body.cloneNode(true);
+
+  clone.querySelectorAll(
+    "script, style, nav, .speak-page-btn, video, audio"
+  ).forEach(el => el.remove());
+
+  return clone.innerText
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function speakPage() {
+  if (!("speechSynthesis" in window)) {
+    alert("อุปกรณ์นี้ไม่รองรับการอ่านข้อความ");
+    return;
+  }
+
+  if (speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    speakPageBtn.textContent = "🔊 ฟังข้อความ";
+    return;
+  }
+
+  const text = getPageText();
+
+  if (!text) {
+    alert("ไม่พบข้อความสำหรับอ่าน");
+    return;
+  }
+
+  const utterance = new SpeechSynthesisUtterance(text);
+
+  utterance.lang = "th-TH";
+  utterance.rate = 0.85;
+  utterance.pitch = 1;
+  utterance.volume = 1;
+
+  utterance.onstart = function () {
+    speakPageBtn.textContent = "⏹ หยุดอ่าน";
+  };
+
+  utterance.onend = function () {
+    speakPageBtn.textContent = "🔊 ฟังข้อความ";
+  };
+
+  utterance.onerror = function () {
+    speakPageBtn.textContent = "🔊 ฟังข้อความ";
+  };
+
+  speechSynthesis.speak(utterance);
+}
+
+speakPageBtn.addEventListener("click", speakPage);
+</script>
 </body>
 </html>
