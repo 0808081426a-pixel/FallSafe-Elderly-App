@@ -131,20 +131,32 @@ async function loadElderly() {
                 <div class="risk-badge ${riskDisplay.className}">
                     ${riskDisplay.icon} ${riskDisplay.text}
                 </div>
-                <div class="card-actions">
-                    <button type="button" class="assess-button"
-                        data-id="${personId}" data-name="${escapeHTML(person.name)}">
-                        📝 ประเมิน
-                    </button>
-                    <button type="button" class="history-button"
-                        data-id="${personId}" data-name="${escapeHTML(person.name)}">
-                        📊 ดูประวัติ
-                    </button>
-                    <button type="button" class="delete-button"
-                        data-id="${personId}" data-name="${escapeHTML(person.name)}">
-                        ลบ
-                    </button>
-                </div>`;
+               <div class="card-actions">
+
+    <button type="button" class="assess-button"
+        data-id="${personId}"
+        data-name="${escapeHTML(person.name)}"
+        data-phone="${escapeHTML(person.emergencyPhone || '')}"
+        data-relation="${escapeHTML(person.caregiverRelation || '')}">
+        📋 ประเมิน
+    </button>
+
+    <button type="button" class="history-button"
+        data-id="${personId}"
+        data-name="${escapeHTML(person.name)}"
+        data-phone="${escapeHTML(person.emergencyPhone || '')}"
+        data-relation="${escapeHTML(person.caregiverRelation || '')}">
+        📊 ดูประวัติ
+    </button>
+
+    <button type="button" class="delete-button"
+        data-id="${personId}"
+        data-name="${escapeHTML(person.name)}">
+        ลบ
+    </button>
+
+</div>`;
+               
 
             elderlyList.appendChild(card);
         });
@@ -163,6 +175,8 @@ async function loadElderly() {
 function selectElder(button) {
     localStorage.setItem("currentElderId", button.dataset.id);
     localStorage.setItem("currentElderName", button.dataset.name);
+    localStorage.setItem("currentElderPhone", button.dataset.phone || "");
+    localStorage.setItem("currentElderRelation", button.dataset.relation || "");
 }
 
 function addCardEvents() {
