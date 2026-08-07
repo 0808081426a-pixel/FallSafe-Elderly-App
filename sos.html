@@ -112,8 +112,8 @@ font-size:15px;
 🚑 โทร 1669
 </a>
 
-<a class="btn green" href="tel:0800000000">
-👨‍👩‍👧 โทรหาผู้ดูแล
+<a class="btn green" id="caregiverCall" href="#">
+    👨‍👩‍👧 โทรหาผู้ดูแล
 </a>
 
 <button class="btn blue" onclick="shareLocation()">
@@ -164,6 +164,18 @@ alert("คัดลอกตำแหน่งแล้ว");
 }
 
 </script>
+<script>
+const caregiverCall = document.getElementById("caregiverCall");
+const caregiverPhone = localStorage.getItem("currentElderPhone");
 
+if (caregiverPhone) {
+    caregiverCall.href = "tel:" + caregiverPhone;
+} else {
+    caregiverCall.addEventListener("click", function(event) {
+        event.preventDefault();
+        alert("ยังไม่มีเบอร์ผู้ดูแลของผู้สูงอายุที่เลือก");
+    });
+}
+</script>
 </body>
 </html>
