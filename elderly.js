@@ -30,7 +30,8 @@ elderlyForm.addEventListener("submit", async function (event) {
     const name = document.getElementById("name").value.trim();
     const age = Number(document.getElementById("age").value);
     const gender = document.getElementById("gender").value;
-    const caregiver = document.getElementById("caregiver").value.trim();
+    const emergencyPhone = document.getElementById("emergencyPhone").value.trim();
+const caregiverRelation = document.getElementById("caregiverRelation").value;
 
     const diseases = Array.from(
         document.querySelectorAll('input[name="disease"]:checked')
@@ -56,7 +57,8 @@ elderlyForm.addEventListener("submit", async function (event) {
             age,
             gender,
             disease: diseases.length ? diseases.join(", ") : "ไม่มีโรคประจำตัว",
-            caregiver: caregiver || "ไม่มีข้อมูล",
+            emergencyPhone: emergencyPhone || "",
+            caregiverRelation: caregiverRelation || "",
             latestScore: null,
             riskLevel: "ยังไม่ได้ประเมิน",
             assessmentCount: 0,
