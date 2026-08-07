@@ -697,234 +697,6 @@ font-weight:700;
     background:#000;
 }
 
-
-@media (max-width:600px){
-
-    .guide-box{
-        width:96vw;
-        max-height:88vh;
-    }
-
-    .guide-video video{
-        width:100%;
-        max-width:220px;
-    }
-
-}
-
-@media (max-width:600px){
-
-    .guide-modal{
-        align-items:flex-start;
-        padding:8px;
-        overflow-y:auto;
-    }
-
-    .guide-box{
-        width:96vw;
-        max-height:94vh;
-        overflow-y:auto;
-        border-radius:20px;
-    }
-
-    .guide-head{
-        padding:14px 42px 12px 14px;
-        border-radius:20px 20px 0 0;
-    }
-
-    .guide-head .guide-emoji{
-        font-size:34px;
-    }
-
-    .guide-head h2{
-        font-size:20px;
-        margin:3px 0;
-        line-height:1.3;
-    }
-
-    .guide-head p{
-        font-size:13px;
-        margin:0;
-    }
-
-    .guide-content{
-        padding:12px;
-    }
-
-    .guide-steps{
-        grid-template-columns:1fr 1fr;
-        gap:7px;
-    }
-
-    .guide-step{
-        grid-template-columns:34px 1fr;
-        gap:7px;
-        padding:8px;
-        border-radius:13px;
-    }
-
-    .guide-number{
-        width:34px;
-        height:34px;
-        font-size:15px;
-    }
-
-    .guide-step h3{
-        font-size:13px;
-        margin:0;
-    }
-
-    .guide-step p{
-        font-size:11px;
-        line-height:1.3;
-    }
-
-    .guide-video{
-        margin-top:12px;
-    }
-
-    .guide-video h3{
-        font-size:17px;
-        margin:0 0 4px;
-    }
-
-    .guide-video-text{
-        font-size:12px;
-        margin:0 0 8px;
-    }
-
-    .guide-video video{
-        display:block;
-        width:150px;
-        height:auto;
-        aspect-ratio:9/16;
-        object-fit:contain;
-        margin:0 auto;
-        border-radius:12px;
-        background:#000;
-    }
-
-    .guide-actions{
-        margin-top:12px;
-    }
-
-    .guide-start{
-        min-height:46px;
-        font-size:17px;
-    }
-
-    .guide-check{
-        font-size:12px;
-        margin-top:8px;
-    }
-}
-
-@media (max-width:600px){
-
-    .guide-modal{
-        align-items:flex-start;
-        padding:8px;
-        overflow-y:auto;
-    }
-
-    .guide-box{
-        width:96vw;
-        max-height:94vh;
-        overflow-y:auto;
-        border-radius:20px;
-    }
-
-    .guide-head{
-        padding:14px 42px 12px 14px;
-        border-radius:20px 20px 0 0;
-    }
-
-    .guide-head .guide-emoji{
-        font-size:34px;
-    }
-
-    .guide-head h2{
-        font-size:20px;
-        margin:3px 0;
-        line-height:1.3;
-    }
-
-    .guide-head p{
-        font-size:13px;
-        margin:0;
-    }
-
-    .guide-content{
-        padding:12px;
-    }
-
-    .guide-steps{
-        grid-template-columns:1fr 1fr;
-        gap:7px;
-    }
-
-    .guide-step{
-        grid-template-columns:34px 1fr;
-        gap:7px;
-        padding:8px;
-        border-radius:13px;
-    }
-
-    .guide-number{
-        width:34px;
-        height:34px;
-        font-size:15px;
-    }
-
-    .guide-step h3{
-        font-size:13px;
-        margin:0;
-    }
-
-    .guide-step p{
-        font-size:11px;
-        line-height:1.3;
-    }
-
-    .guide-video{
-        margin-top:12px;
-    }
-
-    .guide-video h3{
-        font-size:17px;
-        margin:0 0 4px;
-    }
-
-    .guide-video-text{
-        font-size:12px;
-        margin:0 0 8px;
-    }
-
-    .guide-video video{
-        display:block;
-        width:150px;
-        height:auto;
-        aspect-ratio:9/16;
-        object-fit:contain;
-        margin:0 auto;
-        border-radius:12px;
-        background:#000;
-    }
-
-    .guide-actions{
-        margin-top:12px;
-    }
-
-    .guide-start{
-        min-height:46px;
-        font-size:17px;
-    }
-
-    .guide-check{
-        font-size:12px;
-        margin-top:8px;
-    }
-}
 .card.red{
     background:linear-gradient(145deg,#fff3f3,#ffdede);
     border:2px solid #ffb3b3;
@@ -945,12 +717,10 @@ font-weight:700;
     }
 
     .guide-box{
-        width:94vw;
-        max-width:430px;
-        height:auto;
-        max-height:96vh;
-        overflow-y:auto;
-        border-radius:22px;
+    width:92vw;
+    max-width:360px;
+    height:auto;
+    max-height:90vh;
     }
 
     /* ส่วนหัว */
@@ -985,7 +755,7 @@ font-weight:700;
 
     /* เนื้อหา */
     .guide-content{
-        padding:9px 10px 10px;
+        padding:6px;
     }
 
     /* 4 ขั้นตอน = 2 x 2 */
@@ -1000,8 +770,8 @@ font-weight:700;
         grid-template-columns:28px 1fr;
         align-items:center;
         gap:5px;
-        min-height:58px;
-        padding:6px;
+        min-height:48px;
+        padding:5px;
         border-radius:11px;
     }
 
@@ -1041,53 +811,18 @@ font-weight:700;
         line-height:1.2;
     }
 
-    .guide-video video{
-        display:block;
-        width:105px !important;
-        height:187px !important;
-        max-width:none !important;
-        max-height:none !important;
-        aspect-ratio:9/16;
-        object-fit:cover;
-        margin:0 auto;
-        border-radius:10px;
-        background:#000;
-    }
+   .guide-video video{
+    display:block;
+    width:100%;
+    max-width:105px;
+    height:auto;
+    aspect-ratio:9/16;
+    object-fit:contain;
+    margin:0 auto;
+    border-radius:12px;
+    background:#000;
+}
 
-    /* ปุ่มล่าง */
-    .guide-actions{
-        margin-top:7px;
-    }
-
-    .guide-start{
-        min-height:38px;
-        font-size:14px;
-    }
-
-    .guide-check{
-        margin-top:5px;
-        gap:5px;
-        font-size:9.5px;
-    }
-
-    .guide-check input{
-        width:15px;
-        height:15px;
-    }
-}  
-
-    .guide-video video{
-        display:block;
-        width:105px !important;
-        height:187px !important;
-        max-width:none !important;
-        max-height:none !important;
-        aspect-ratio:9/16;
-        object-fit:cover;
-        margin:0 auto;
-        border-radius:10px;
-        background:#000;
-    }
 
     /* ปุ่มล่าง */
     .guide-actions{
