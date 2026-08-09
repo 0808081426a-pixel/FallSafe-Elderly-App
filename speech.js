@@ -3,7 +3,28 @@ speakPageBtn.id = "speakPageBtn";
 speakPageBtn.className = "speak-page-btn";
 speakPageBtn.type = "button";
 speakPageBtn.textContent = "🔊 ฟังข้อความ";
-
+Object.assign(speakPageBtn.style, {
+  position: "fixed",
+  right: "18px",
+  bottom: "95px",
+  zIndex: "99999",
+  border: "0",
+  borderRadius: "999px",
+  padding: "12px 18px",
+  background: "#167fc8",
+  color: "#fff",
+  fontFamily: '"Prompt", sans-serif',
+  fontSize: "16px",
+  fontWeight: "600",
+  boxShadow: "0 6px 18px rgba(0,0,0,.18)",
+  cursor: "pointer"
+});
+if (window.innerWidth <= 600) {
+  speakPageBtn.style.right = "12px";
+  speakPageBtn.style.bottom = "88px";
+  speakPageBtn.style.padding = "10px 14px";
+  speakPageBtn.style.fontSize = "14px";
+}
 document.body.appendChild(speakPageBtn);
 
 function getPageText() {
