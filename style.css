@@ -886,4 +886,34 @@ font-weight:700;
 }
 
    ใช้ชื่อ class ใหม่ ไม่ชน CSS เก่า
-================================================== */
+=
+================================================= */
+.speak-page-btn{
+    position:fixed;
+    right:18px;
+    bottom:95px;
+    z-index:9998;
+    border:0;
+    border-radius:999px;
+    padding:12px 18px;
+    background:#167fc8;
+    color:#fff;
+    font-family:"Prompt",sans-serif;
+    font-size:16px;
+    font-weight:600;
+    box-shadow:0 6px 18px rgba(0,0,0,.18);
+    cursor:pointer;
+}
+
+.speak-page-btn:active{
+    transform:scale(.97);
+}
+
+@media(max-width:600px){
+    .speak-page-btn{
+        right:12px;
+        bottom:88px;
+        padding:10px 14px;
+        font-size:14px;
+    }
+}

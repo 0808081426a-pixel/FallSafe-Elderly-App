@@ -47,6 +47,7 @@ body{margin:0;background:#f4f9ff;color:#213547;font-family:"Prompt",sans-serif;p
 .modal-note{padding:14px 18px;background:#f5fbff;font-size:16px;line-height:1.6}
 @media(max-width:700px){.video-grid{grid-template-columns:1fr}.header h1{font-size:27px}.play span{width:62px;height:62px;font-size:29px}.modal{padding:10px}.modal-title{font-size:17px}}
 </style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="header">
@@ -283,5 +284,6 @@ document.addEventListener("keydown", function(event){
   if(event.key === "Escape" && modal.classList.contains("open")) closeVideo();
 });
 </script>
+<script src="speech.js"></script>
 </body>
 </html>
