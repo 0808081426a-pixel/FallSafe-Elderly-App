@@ -328,11 +328,10 @@ function speakPage() {
   }
 
   const utterance = new SpeechSynthesisUtterance(text);
-
-  utterance.lang = "th-TH";
-  utterance.rate = 0.85;
-  utterance.pitch = 1;
-  utterance.volume = 1;
+utterance.lang = "th-TH";
+ utterance.rate = 0.68;
+ utterance.pitch = 0.95;
+ utterance.volume = 1;
 
   utterance.onstart = function () {
     speakPageBtn.textContent = "⏹ หยุดอ่าน";
