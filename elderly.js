@@ -10,7 +10,7 @@ import {
     query,
     orderBy,
     where
-} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const elderlyForm = document.getElementById("elderlyForm");
 const elderlyList = document.getElementById("elderlyList");
