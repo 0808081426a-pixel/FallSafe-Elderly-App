@@ -100,6 +100,28 @@
 
   <form id="homeForm"></form>
 
+<!-- เพิ่มส่วนถ่ายภาพสำหรับประเมินสิ่งแวดล้อม -->
+<section class="panel" id="photoAssessment">
+  <h2>📷 ถ่ายภาพประเมินสิ่งแวดล้อม</h2>
+  <p>เลือกรูปภาพบริเวณที่ต้องการประเมิน</p>
+
+  <label for="roomType">บริเวณที่ประเมิน</label>
+  <select id="roomType">
+    <option value="bathroom">ห้องน้ำ</option>
+    <option value="bedroom">ห้องนอน</option>
+    <option value="walkway">ทางเดิน</option>
+    <option value="stairs">บันได</option>
+  </select>
+
+  <input type="file" id="roomPhoto"
+         accept="image/*" capture="environment">
+
+  <img id="photoPreview" alt="ภาพสิ่งแวดล้อม"
+       style="display:none;max-width:100%;border-radius:12px;">
+
+  <p id="photoStatus">ยังไม่ได้เลือกภาพ</p>
+</section>
+
   <div class="actions">
     <button type="button" class="primary" id="evaluateBtn">ดูผลการประเมิน</button>
     <button type="button" class="secondary" id="resetBtn">ล้างคำตอบ</button>
@@ -323,5 +345,42 @@ document.getElementById("resetBtn").addEventListener("click",()=>{
 });
 </script>
 <script src="speech.js"></script>
+
+<script>
+const roomPhotoInput = document.getElementById("roomPhoto");
+const photoPreview = document.getElementById("photoPreview");
+const photoStatus = document.getElementById("photoStatus");
+
+let currentPhotoURL = null;
+
+roomPhotoInput.addEventListener("change", function () {
+  const file = this.files[0];
+
+  if (currentPhotoURL) {
+    URL.revokeObjectURL(currentPhotoURL);
+    currentPhotoURL = null;
+  }
+
+  if (!file) {
+    photoPreview.removeAttribute("src");
+    photoPreview.style.display = "none";
+    photoStatus.textContent = "ยังไม่ได้เลือกภาพ";
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    photoPreview.removeAttribute("src");
+    photoPreview.style.display = "none";
+    photoStatus.textContent = "กรุณาเลือกไฟล์รูปภาพเท่านั้น";
+    return;
+  }
+
+  currentPhotoURL = URL.createObjectURL(file);
+  photoPreview.src = currentPhotoURL;
+  photoPreview.style.display = "block";
+  photoStatus.textContent = "เลือกรูปภาพเรียบร้อยแล้ว";
+});
+</script>
+
 </body>
 </html>
