@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#218bc1">
+<title>ตรวจสัญญาณการเคลื่อนไหว | FallGuard+</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#193443;--muted:#536d7b;--blue:#187cb0;--green:#24816c;--line:#dbe9ef;--bg:#eff7fa;--soft:#f3f8fa;--amber:#815315}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 Prompt,system-ui,sans-serif;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}header{background:linear-gradient(125deg,#218bc1,#35af91);color:#fff;padding:24px 18px 50px;border-radius:0 0 30px 30px}header>div{max-width:780px;margin:auto}.brand{font-size:19px;font-weight:700}h1{font-size:clamp(24px,5vw,32px);line-height:1.3;margin:16px 0 8px}header p{margin:0;font-size:15px}main{max-width:780px;margin:-27px auto 0;padding:0 14px 34px;display:grid;gap:15px}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 20px #22647b0a}h2{margin:0 0 8px;font-size:21px;line-height:1.45}h3{font-size:17px;margin:12px 0 5px}p{margin:5px 0}.muted{color:var(--muted);font-size:14px}.notice{padding:12px 14px;border-radius:14px;background:#fff7e6;color:#775017;font-size:14px}.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}.mode button{border:1px solid #c9dce5;background:#f6fbfd;color:var(--ink);font-weight:500}.mode button[aria-pressed=true]{background:#e0f5f4;border:2px solid #168e90;color:#145b65;padding:11px}button,.button{display:block;text-align:center;text-decoration:none;min-height:52px;border:0;border-radius:14px;padding:12px;color:var(--ink);background:#e7f1f5;font:600 16px/1.5 Prompt,system-ui,sans-serif;cursor:pointer;width:100%}.primary{background:linear-gradient(125deg,#238fce,#2ba983);color:white}.green{background:#207a5b;color:white}.danger{background:#b72f37;color:white}.outline{border:1px solid #b6d5de;background:white;color:#245a6c}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffcb6a;outline-offset:3px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.three button{padding:12px 6px;font-size:14px}.status{display:flex;gap:8px;align-items:center;margin:12px 0;font-size:15px;color:#415e6a;font-weight:600}.dot{width:10px;height:10px;border-radius:50%;background:#8b9da6;flex:none}.status[data-kind=active] .dot{background:#22a679}.status[data-kind=warning] .dot{background:#d49025}.status[data-kind=alert] .dot{background:#c53b43}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.metric{background:var(--soft);border-radius:15px;padding:12px;color:var(--muted);font-size:13px}.metric strong{display:block;font-size:29px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}.chart{background:#f3f8fb;border:1px solid #dce8ed;border-radius:15px;padding:10px}canvas{display:block;width:100%;height:190px}.chart-cap{font-size:12px;color:var(--muted)}.steps{list-style:none;padding:0;margin:12px 0 2px;display:grid;gap:10px}.step{display:flex;align-items:center;gap:10px;color:#6a828e;font-size:14px}.step i{display:grid;place-items:center;font-style:normal;border:1px solid #c9dce5;border-radius:50%;width:30px;height:30px;background:#f7fbfd;flex:none}.step[data-state=done]{color:#176d5d;font-weight:600}.step[data-state=done] i{background:#e3f7ef;border-color:#75c7a8}.step[data-state=active]{color:#805513;font-weight:600}.step[data-state=active] i{background:#fff3d9;border-color:#e3bd70}.alert{border:2px solid #dd8a8e;background:#fff4f3}.alert h2{color:#a72d31}.countdown{font-size:40px;font-weight:700;line-height:1.3;color:#a72d31;font-variant-numeric:tabular-nums}.alert-message{font-size:15px;font-weight:500}.help{background:#fff;padding:12px;border:1px solid #f0cbcc;border-radius:12px;margin-top:12px}.help textarea{font:inherit;resize:vertical;width:100%;background:#f7fafb;border:1px solid #d5e2e8;padding:9px;border-radius:9px;color:var(--ink)}.history-item{padding:12px 0;border-top:1px solid var(--line);font-size:15px}.history-item small{display:block;color:var(--muted);font-size:13px}.history-item strong{font-weight:600}.tag{font-size:12px;color:#2d626f;background:#e9f4f6;border-radius:8px;padding:3px 7px;margin-right:6px}.tag.demo{color:#835312;background:#fff0d5}.foot{font-size:13px;color:var(--muted)}.clear{background:none;border:0;text-decoration:underline;color:#9c3b3b;font-size:14px;min-height:42px;font-weight:400}@media(max-width:350px){.panel{padding:14px}.mode,.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-fallguard-voice="fall">
+<header><div><div class="brand">🛡️ FallGuard+</div><h1>ตรวจสัญญาณที่อาจสัมพันธ์กับการล้ม</h1><p>ทดลองอ่านค่าเซนเซอร์มือถือและตรวจรูปแบบการเคลื่อนไหว</p></div></header>
+<main>
+<div class="notice"><strong>ต้นแบบทดสอบเท่านั้น:</strong> ไม่ยืนยันว่าบุคคลหกล้มหรือปลอดภัย ตรวจได้เฉพาะตอนเปิดหน้านี้ ไม่แจ้งผู้ดูแลหรือโทรฉุกเฉินอัตโนมัติ ห้ามทดสอบด้วยการล้มจริงหรือทำโทรศัพท์ตก</div>
+<section class="panel">
+ <h2>เลือกโหมดการทดลอง</h2>
+ <div class="mode"><button id="liveMode" aria-pressed="true" type="button">📱 เซนเซอร์จริง</button><button id="demoMode" aria-pressed="false" type="button">▶ โหมดสาธิต</button></div>
+ <div id="liveControls">
+  <p class="muted">เปิดหน้านี้ในเบราว์เซอร์บนมือถือ แล้วอนุญาตการเข้าถึงการเคลื่อนไหว ทดสอบด้วยการขยับมือถือเบาๆ ขณะนั่งอย่างปลอดภัยเท่านั้น</p>
+  <div class="two"><button id="start" class="primary" type="button">เริ่มอ่านเซนเซอร์</button><button id="stop" type="button" disabled>หยุดอ่าน</button></div>
+ </div>
+ <div id="demoControls" hidden>
+  <p class="muted">ใช้สัญญาณจำลองที่สร้างขึ้นในแอป ไม่ใช่ข้อมูลจากร่างกายหรือผลทดสอบทางคลินิก</p>
+  <div class="three"><button type="button" data-demo="walk">เดินปกติ</button><button type="button" data-demo="sit">นั่งลงเร็ว</button><button type="button" data-demo="fall">จำลองสัญญาณการล้ม</button></div>
+  <button id="stopDemo" type="button" style="margin-top:8px" disabled>หยุดการสาธิต</button>
+ </div>
+ <div id="status" class="status" data-kind="idle" role="status" aria-live="polite"><span class="dot"></span><span id="statusText">ยังไม่เริ่มอ่านเซนเซอร์</span></div>
+</section>
+<section class="panel">
+ <h2>สัญญาณความเร่ง <span id="modeLabel" class="tag">เซนเซอร์จริง</span></h2>
+ <div class="metrics"><div class="metric">ค่าปัจจุบัน <strong id="current">—</strong>g</div><div class="metric">ค่าสูงสุดรอบนี้ <strong id="peak">—</strong>g</div></div>
+ <div class="chart"><canvas id="chart" role="img" aria-label="กราฟความเร่งย้อนหลังไม่เกินแปดวินาที"></canvas><div class="chart-cap">แกนตั้ง: g (รวมแรงโน้มถ่วง) · แกนนอน: เวลา (วินาที)</div></div>
+ <h3>สิ่งที่ระบบกำลังตรวจ</h3>
+ <ol class="steps" id="steps">
+  <li class="step" data-state=""><i>1</i><span>ความเร่งลดต่ำชั่วคราว</span></li>
+  <li class="step" data-state=""><i>2</i><span>แรงกระแทกตามมา</span></li>
+  <li class="step" data-state=""><i>3</i><span>ความเร่งกลับมาอยู่ในช่วงคงที่</span></li>
+ </ol>
+ <p id="analysis" class="muted" aria-live="polite">กำลังรอสัญญาณ</p>
+ <p class="foot">กฎเชิงทดลองสำหรับต้นแบบ ไม่ใช่เกณฑ์มาตรฐานทางคลินิก การทำโทรศัพท์ตกหรือวางโทรศัพท์อาจทำให้แจ้งเตือนผิดได้</p>
+</section>
+<section id="alert" class="panel alert" hidden tabindex="-1" aria-labelledby="alertTitle">
+ <h2 id="alertTitle">พบรูปแบบสัญญาณที่ต้องตรวจสอบ</h2>
+ <p id="alertDetail"></p>
+ <div id="countdownBox"><span id="countdown" class="countdown">15</span> วินาทีสำหรับตอบกลับ</div>
+ <p id="alertMessage" class="alert-message" role="status"></p>
+ <div class="two"><button id="okay" type="button" class="green">ฉันไม่เป็นไร</button><button id="help" type="button" class="danger">ขอความช่วยเหลือ</button></div>
+ <div id="helpPanel" class="help" hidden>
+  <p id="helpInfo"></p>
+  <div id="realHelp" hidden>
+   <textarea id="helpText" aria-label="ข้อความขอความช่วยเหลือ" rows="3" readonly>ฉันต้องการความช่วยเหลือ กรุณาติดต่อฉันโดยเร็ว</textarea>
+   <button id="share" type="button" class="primary">เลือกผู้รับเพื่อแชร์ข้อความ</button>
+   <p id="shareStatus" class="muted" role="status">ข้อความยังไม่ได้ถูกส่ง</p>
+   <a href="tel:1669" class="button danger" style="margin-top:10px">โทร 1669 เมื่อมีเหตุฉุกเฉินจริง</a>
+   <p class="foot">การโทรต้องยืนยันบนอุปกรณ์ของคุณ</p>
+  </div>
+  <button id="closeAlert" type="button" class="outline" style="margin-top:10px">ปิดหน้าต่างตรวจสอบ</button>
+ </div>
+</section>
+<section class="panel">
+ <h2>ประวัติการตรวจสัญญาณ</h2>
+ <p id="storageStatus" class="muted">บันทึกเฉพาะเหตุที่ต้องตรวจสอบไว้ในเบราว์เซอร์เครื่องนี้ แยกข้อมูลจำลองจากเซนเซอร์จริง ไม่ส่งขึ้นฐานข้อมูล ไม่ใช้บันทึกข้อมูลผู้เข้าร่วมวิจัยจริง</p>
+ <div id="history"></div>
+ <button id="clearHistory" type="button" class="clear">ล้างประวัติในเครื่องนี้</button>
+</section>
+<section class="panel foot">
+ <strong>ข้อจำกัดในการใช้งาน</strong>
+ <p>เซนเซอร์อาจไม่พร้อมบนทุกเครื่อง หน้าเว็บหยุดอ่านเมื่อสลับแอป ล็อกหน้าจอ หรือสัญญาณขาดหาย ต้องกดเริ่มใหม่เมื่อกลับมา ระบบไม่ใช่อุปกรณ์เฝ้าระวังฉุกเฉินที่ผ่านการทดสอบความแม่นยำ</p>
+ <a href="https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent" target="_blank" rel="noopener">ข้อมูลเกี่ยวกับเซนเซอร์เว็บ</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4662041/" target="_blank" rel="noopener">ข้อจำกัดของระบบตรวจจับการล้มในสถานการณ์จริง</a>
+</section>
+<a href="exercise.html" class="button primary">← กลับหน้ากิจกรรมป้องกันการล้ม</a>
+<a href="index.html" class="button">← กลับหน้าหลัก</a>
+</main>
+<script>
+'use strict';
+// Experimental signal pattern, not a calibrated clinical classifier.
+class PatternDetector {
+ constructor(){this.reset();}
+ reset(){this.phase='idle';this.lastT=null;this.lowAt=0;this.armedAt=0;this.impactAt=0;this.impact=0;this.stableAt=null;this.prevG=null;}
+ step(t,g){
+  if(!Number.isFinite(t)||!Number.isFinite(g)||g<0)return null;
+  if(this.lastT!==null&&t<=this.lastT)return null;
+  const gap=this.lastT!==null&&t-this.lastT>0.30;
+  if(gap){this.reset();this.lastT=t;return {type:'gap'};}
+  this.lastT=t;
+  if(this.phase==='idle'){
+   if(g<0.55){this.lowAt=t;this.phase='low';return {type:'low'};}
+   if(g>=2.4)return {type:'impactOnly',peak:g};
+  }else if(this.phase==='low'){
+   if(g<0.55){if(t-this.lowAt>1.2){this.phase='idle';return {type:'reset'};}}
+   else if(t-this.lowAt>=0.12){
+    this.armedAt=t;this.phase='armed';
+    if(g>=2.4){this.phase='impact';this.impactAt=t;this.impact=g;this.prevG=g;this.stableAt=null;return {type:'impact',peak:g};}
+    return {type:'armed'};
+   }else {this.phase='idle';return {type:'reset'};}
+  }else if(this.phase==='armed'){
+   if(t-this.armedAt>1.0){this.phase='idle';return {type:'reset'};}
+   if(g>=2.4){this.phase='impact';this.impactAt=t;this.impact=g;this.prevG=g;this.stableAt=null;return {type:'impact',peak:g};}
+  }else if(this.phase==='impact'){
+   this.impact=Math.max(this.impact,g);
+   if(t-this.impactAt>3.8){this.phase='idle';this.stableAt=null;return {type:'reset'};}
+   const steady=g>=0.82&&g<=1.20&&Math.abs(g-this.prevG)<=0.14;
+   this.prevG=g;
+   if(steady){if(this.stableAt===null)this.stableAt=t;if(t-this.stableAt>=1.7){const peak=this.impact;this.reset();return {type:'candidate',peak};}}
+   else this.stableAt=null;
+  }
+  return null;
+ }
+}
+const $=id=>document.getElementById(id);
+const detector=new PatternDetector();
+const KEY='fallguard.motionEvents.v1';
+const ALLOWED=['pending','okay','help','timeout','interrupted','closed'];
+const OUTCOME={pending:'รอตรวจสอบ',okay:'ผู้ใช้ระบุว่าไม่เป็นไร',help:'ผู้ใช้เลือกขอความช่วยเหลือ (ไม่ยืนยันการส่ง)',timeout:'ไม่ได้ตอบกลับภายในเวลา (ไม่ได้แจ้งอัตโนมัติ)',interrupted:'การตรวจสอบถูกขัดจังหวะ',closed:'ปิดหน้าต่างโดยยังไม่ได้ยืนยันผล'};
+let mode='live',running=false,requesting=false,token=0,watchdog=null,demoTimer=null,alertTimer=null;
+let lastMotion=0,zeroSince=null,points=[],peak=null,lastDraw=0,lastProgress='',alertRecord=null,deadline=0,history=[];
+let statusOK=true;
+function status(msg,kind='idle'){if($('statusText').textContent!==msg)$('statusText').textContent=msg;if($('status').dataset.kind!==kind)$('status').dataset.kind=kind;}
+function progress(msg){if(lastProgress!==msg){lastProgress=msg;$('analysis').textContent=msg;}}
+function stage(n,active=false){for(let i=0;i<3;i++)$('steps').children[i].dataset.state=(i<n?'done':i===n&&active?'active':'');}
+function updateControls(){
+ const locked=running||requesting||!!alertRecord;
+ $('liveMode').disabled=$('demoMode').disabled=locked;
+ $('start').disabled=locked;$('stop').disabled=!running||mode!=='live';
+ $('stopDemo').disabled=!running||mode!=='demo';
+ document.querySelectorAll('[data-demo]').forEach(b=>b.disabled=locked);
+ $('clearHistory').disabled=!!alertRecord;
+}
+function setMode(next){
+ if(running||requesting||alertRecord)return;
+ mode=next;$('liveMode').setAttribute('aria-pressed',String(next==='live'));$('demoMode').setAttribute('aria-pressed',String(next==='demo'));
+ $('liveControls').hidden=next!=='live';$('demoControls').hidden=next!=='demo';
+ $('modeLabel').textContent=next==='live'?'เซนเซอร์จริง':'ข้อมูลจำลอง';$('modeLabel').className=next==='live'?'tag':'tag demo';
+ resetSignal();status(next==='live'?'ยังไม่เริ่มอ่านเซนเซอร์':'เลือกสถานการณ์จำลอง');updateControls();
+}
+function resetSignal(){
+ detector.reset();points=[];peak=null;lastMotion=0;zeroSince=null;lastDraw=0;
+ $('current').textContent=$('peak').textContent='—';stage(0);progress('กำลังรอสัญญาณ');draw();
+}
+function draw(){
+ const canvas=$('chart'),w=Math.max(250,canvas.clientWidth||300),h=190,dpr=Math.min(window.devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.font='11px system-ui';ctx.fillStyle='#536d7b';
+ const l=31,r=w-9,top=9,bottom=h-23,yMax=Math.max(4,Math.ceil(Math.max(0,...points.map(p=>p.g))));
+ const y=g=>bottom-(g/yMax)*(bottom-top);
+ const end=points.length?Math.max(8,points[points.length-1].t):8;
+ const from=end-8,x=t=>l+((t-from)/8)*(r-l);
+ for(let i=0;i<=4;i++){const v=yMax*i/4;ctx.strokeStyle='#d9e5ec';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(l,y(v));ctx.lineTo(r,y(v));ctx.stroke();ctx.fillText(Number(v.toFixed(1))+'g',1,y(v)+4);}
+ for(let i=0;i<=4;i++){let v=from+2*i;ctx.fillText(Math.max(0,Math.round(v))+'s',Math.min(r-19,x(v)),h-5);}
+ if(!points.length){ctx.fillStyle='#6f8792';ctx.textAlign='center';ctx.fillText('ยังไม่มีข้อมูล',w/2,h/2);ctx.textAlign='left';return;}
+ ctx.save();ctx.beginPath();ctx.rect(l,top,r-l,bottom-top);ctx.clip();ctx.strokeStyle=mode==='demo'?'#b47c24':'#167ead';ctx.lineWidth=2;ctx.beginPath();
+ points.forEach((p,i)=>{if(i===0||p.t-points[i-1].t>0.30)ctx.moveTo(x(p.t),y(p.g));else ctx.lineTo(x(p.t),y(p.g));});ctx.stroke();ctx.restore();
+}
+function sample(t,g){
+ if(!running||!Number.isFinite(g)||g<0)return;
+ points.push({t,g});while(points.length>800||points[0].t<t-8.2)points.shift();
+ peak=peak===null?g:Math.max(peak,g);
+ if(t-lastDraw>=0.10||points.length===1){$('current').textContent=g.toFixed(2);$('peak').textContent=peak.toFixed(2);draw();lastDraw=t;}
+ const r=detector.step(t,g);if(!r)return;
+ switch(r.type){
+ case 'gap':stage(0);progress('ข้อมูลขาดช่วง จึงเริ่มตรวจรูปแบบใหม่');break;
+ case 'low':stage(0,true);progress('พบช่วงความเร่งต่ำ กำลังตรวจว่าต่อเนื่องหรือไม่');break;
+ case 'armed':stage(1,true);progress('พบช่วงความเร่งต่ำต่อเนื่อง กำลังรอสัญญาณกระแทก');break;
+ case 'impact':stage(2,true);progress('พบสัญญาณกระแทก '+r.peak.toFixed(2)+' g กำลังสังเกตความคงที่');break;
+ case 'impactOnly':stage(0);progress('พบแรงกระแทก แต่ไม่มีรูปแบบก่อนหน้าครบ จึงยังไม่แจ้งเตือน');break;
+ case 'reset':stage(0);progress('รูปแบบไม่ครบ จึงกลับไปสังเกตสัญญาณใหม่');break;
+ case 'candidate':stage(3);progress('พบรูปแบบครบตามกฎทดลอง ต้องตรวจสอบโดยผู้ใช้');draw();showAlert(r.peak);break;
+ }
+}
+let liveStart=0;
+function onMotion(e){
+ if(!running||mode!=='live'||document.hidden)return;
+ const a=e.accelerationIncludingGravity;
+ if(!a||![a.x,a.y,a.z].every(Number.isFinite))return;
+ const now=performance.now();lastMotion=now;
+ const g=Math.hypot(a.x,a.y,a.z)/9.80665;
+ if(g<0.001){if(zeroSince===null)zeroSince=now;if(now-zeroSince>2000){stopRun('เซนเซอร์ส่งค่าเป็นศูนย์ต่อเนื่อง จึงหยุดอ่าน กรุณาตรวจสอบอุปกรณ์','warning');return;}}
+ else zeroSince=null;
+ status('กำลังอ่านสัญญาณจากมือถือจริง','active');sample((now-liveStart)/1000,g);
+}
+function stopRun(message='หยุดอ่านแล้ว',kind='idle'){
+ token++;running=false;requesting=false;
+ window.removeEventListener('devicemotion',onMotion);clearInterval(watchdog);clearInterval(demoTimer);watchdog=demoTimer=null;
+ if(message)status(message,kind);updateControls();
+}
+async function startLive(){
+ if(mode!=='live'||running||requesting||alertRecord)return;
+ if(!window.isSecureContext||!window.DeviceMotionEvent){status('เครื่องหรือเบราว์เซอร์นี้ไม่รองรับเซนเซอร์ในหน้าเว็บ ลองโหมดสาธิตได้','warning');return;}
+ if(document.hidden){status('กรุณาเปิดหน้านี้ไว้ก่อนเริ่ม','warning');return;}
+ resetSignal();requesting=true;const myToken=++token;updateControls();status('กำลังขออนุญาตเข้าถึงเซนเซอร์','warning');
+ try{
+  if(typeof window.DeviceMotionEvent.requestPermission==='function'){
+   const permission=await window.DeviceMotionEvent.requestPermission();
+   if(myToken!==token)return;
+   if(permission!=='granted'){stopRun('ไม่ได้รับอนุญาตเข้าถึงเซนเซอร์ ลองอนุญาตใหม่หรือใช้โหมดสาธิต','warning');return;}
+  }
+  if(myToken!==token)return;if(document.hidden){stopRun('หน้าเว็บถูกซ่อน ต้องกดเริ่มใหม่','warning');return;}
+  requesting=false;running=true;liveStart=performance.now();lastMotion=liveStart;
+  window.addEventListener('devicemotion',onMotion,{passive:true});status('รอข้อมูลจากเซนเซอร์…','warning');updateControls();
+  watchdog=setInterval(()=>{if(running&&performance.now()-lastMotion>4000)stopRun('ไม่ได้รับข้อมูลเซนเซอร์หรือข้อมูลขาดหาย หยุดอ่านแล้ว กรุณาลองใหม่','warning');},500);
+ }catch(e){if(myToken===token)stopRun('เปิดเซนเซอร์ไม่สำเร็จ ลองเปิดผ่าน Safari หรือเบราว์เซอร์มือถือที่รองรับ','warning');}
+}
+function demoSignal(kind,t){
+ if(kind==='walk')return 1+0.27*Math.sin(t*8)+0.04*Math.cos(t*19);
+ if(kind==='sit'){if(t<1.7)return 1+0.2*Math.sin(t*8);if(t<1.85)return 2.65;return 1+0.04*Math.sin(t*12);}
+ if(t<1.7)return 1+0.18*Math.sin(t*8);
+ if(t<2.03)return 0.25+0.025*Math.sin(t*20);
+ if(t<2.20)return 3.35;
+ if(t<2.42)return 1+0.4*Math.sin(t*50);
+ return 1+0.025*Math.sin(t*13);
+}
+function startDemo(kind){
+ if(mode!=='demo'||running||requesting||alertRecord||!['walk','sit','fall'].includes(kind))return;
+ resetSignal();running=true;updateControls();status('กำลังเล่นข้อมูลจำลอง — '+({walk:'เดินปกติ',sit:'นั่งลงเร็ว',fall:'สัญญาณการล้ม'}[kind]),'active');
+ let step=0;demoTimer=setInterval(()=>{
+  const t=step++*0.05;sample(t,demoSignal(kind,t));
+  if(!running)return;
+  if(t>=5.8){stopRun('จบการสาธิต');progress('รูปแบบไม่ครบตามกฎทดลอง ไม่ได้สร้างเหตุการณ์แจ้งเตือน');draw();}
+ },50);
+}
+function renderHistory(){
+ const parent=$('history');parent.replaceChildren();
+ if(!history.length){const p=document.createElement('p');p.className='muted';p.textContent='ยังไม่มีเหตุการณ์ที่บันทึก';parent.append(p);}
+ history.forEach(row=>{
+  const item=document.createElement('div');item.className='history-item';const tag=document.createElement('span');tag.className='tag'+(row.mode==='demo'?' demo':'');tag.textContent=row.mode==='demo'?'สาธิต':'เซนเซอร์จริง';
+  const label=document.createElement('strong');label.textContent='สัญญาณที่ต้องตรวจสอบ · '+row.peak.toFixed(2)+' g';
+  const small=document.createElement('small');small.textContent=new Date(row.at).toLocaleString('th-TH')+' • '+OUTCOME[row.result];item.append(tag,label,small);parent.append(item);
+ });
+ $('storageStatus').textContent=statusOK?'บันทึกเหตุการณ์ในเบราว์เซอร์เครื่องนี้เท่านั้น แยกข้อมูลจำลองจากเซนเซอร์จริง ไม่ใช้บันทึกข้อมูลผู้เข้าร่วมวิจัยจริง':'บันทึกถาวรไม่ได้ ประวัติจะอยู่ชั่วคราวในหน้านี้';
+}
+function persistHistory(){try{localStorage.setItem(KEY,JSON.stringify(history));statusOK=true;}catch{statusOK=false;}renderHistory();}
+function readHistory(){try{
+ const raw=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(raw))history=raw.filter(r=>r&&['demo','live'].includes(r.mode)&&Number.isFinite(r.peak)&&r.peak>=0&&typeof r.at==='string'&&Number.isFinite(Date.parse(r.at))&&ALLOWED.includes(r.result)).slice(0,60);
+ if(history.some(r=>r.result==='pending')){history.forEach(r=>{if(r.result==='pending')r.result='interrupted';});persistHistory();}
+ }catch{statusOK=false;}renderHistory();}
+function finishCountdown(message,result){
+ clearInterval(alertTimer);alertTimer=null;deadline=0;$('countdownBox').hidden=true;$('alertMessage').textContent=message;
+ if(alertRecord){alertRecord.result=result;persistHistory();}
+}
+function tickAlert(){
+ if(!alertRecord||!deadline)return;
+ if(document.hidden){interruptAlert();return;}
+ const remain=Math.max(0,Math.ceil((deadline-performance.now())/1000));$('countdown').textContent=String(remain);
+ if(remain===0){finishCountdown('หมดเวลาตอบกลับ ยังไม่ได้แจ้งเตือนบุคคลใด','timeout');openHelp(false);}
+}
+function showAlert(value){
+ const source=mode;stopRun('พบสัญญาณที่ต้องตรวจสอบ หยุดอ่านเพื่อรอตอบกลับ','alert');
+ alertRecord={mode:source,at:new Date().toISOString(),peak:value,result:'pending'};history.unshift(alertRecord);history=history.slice(0,60);persistHistory();
+ $('alertTitle').textContent=source==='demo'?'สาธิตการตรวจสัญญาณที่อาจสัมพันธ์กับการล้ม':'พบสัญญาณที่อาจสัมพันธ์กับการล้ม';
+ $('alertDetail').textContent='แรงกระแทก '+value.toFixed(2)+' g และรูปแบบความเร่งตรงตามกฎทดลอง ไม่ได้ยืนยันการล้มจริง';
+ $('alertMessage').textContent=source==='demo'?'นี่คือข้อมูลจำลอง ไม่มีการติดต่อใคร':'กรุณาตรวจสอบสถานการณ์จริง ไม่มีการส่งข้อความหรือโทรอัตโนมัติ';
+ $('helpPanel').hidden=true;$('realHelp').hidden=true;$('countdownBox').hidden=false;$('alert').hidden=false;
+ deadline=performance.now()+15000;tickAlert();alertTimer=setInterval(tickAlert,150);updateControls();$('alert').focus({preventScroll:true});$('alert').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function openHelp(chosen){
+ if(!alertRecord)return;
+ if(chosen)finishCountdown(alertRecord.mode==='demo'?'สาธิต: เลือกขอความช่วยเหลือแล้ว':'เลือกขอความช่วยเหลือแล้ว กรุณาติดต่อผู้ดูแลด้วยตนเอง','help');
+ $('helpPanel').hidden=false;
+ $('realHelp').hidden=alertRecord.mode!=='live';
+ $('helpInfo').textContent=alertRecord.mode==='demo'?'โหมดสาธิตเท่านั้น ไม่มีการส่งข้อความหรือโทรออก':'ติดต่อผู้ดูแลโดยเลือกแชร์ข้อความ หรือโทร 1669 หากมีเหตุฉุกเฉินจริง';
+ $('shareStatus').textContent='ข้อความยังไม่ได้ถูกส่งโดยระบบ';
+}
+function closeAlert(result){
+ if(!alertRecord)return;clearInterval(alertTimer);alertTimer=null;deadline=0;
+ if(result)alertRecord.result=result;else if(alertRecord.result==='pending')alertRecord.result='closed';
+ persistHistory();alertRecord=null;$('alert').hidden=true;$('realHelp').hidden=true;stage(0);status('ปิดหน้าตรวจสอบแล้ว กดเริ่มใหม่เมื่อต้องการ');progress('การตอบกลับถูกบันทึก ไม่ใช่การยืนยันความปลอดภัย');updateControls();
+}
+function interruptAlert(){if(!alertRecord||!deadline)return;finishCountdown('การตอบกลับถูกขัดจังหวะเพราะปิดหน้าจอหรือสลับแอป ไม่มีการแจ้งอัตโนมัติ','interrupted');openHelp(false);}
+async function shareHelp(){
+ if(!alertRecord||alertRecord.mode!=='live')return;
+ const text=$('helpText').value;
+ if(navigator.share){try{await navigator.share({text});$('shareStatus').textContent='เปิดการแชร์แล้ว กรุณาตรวจสอบการส่งกับผู้รับ ไม่ยืนยันว่าข้อความถึงผู้รับ';}catch(e){$('shareStatus').textContent='ยกเลิกหรือแชร์ไม่ได้ กรุณาติดต่อผู้ดูแลด้วยตนเอง';}}
+ else if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);$('shareStatus').textContent='คัดลอกข้อความแล้ว นำไปวางส่งให้ผู้ดูแลด้วยตนเอง';}catch{$('shareStatus').textContent='คัดลอกไม่ได้ กรุณาเลือกข้อความและคัดลอกเอง';}}
+ else $('shareStatus').textContent='เครื่องนี้ไม่รองรับการแชร์ กรุณาคัดลอกข้อความแล้วส่งเอง';
+}
+$('liveMode').addEventListener('click',()=>setMode('live'));$('demoMode').addEventListener('click',()=>setMode('demo'));
+$('start').addEventListener('click',startLive);$('stop').addEventListener('click',()=>stopRun());$('stopDemo').addEventListener('click',()=>stopRun('หยุดการสาธิตแล้ว'));
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>startDemo(b.dataset.demo)));
+$('okay').addEventListener('click',()=>closeAlert('okay'));$('help').addEventListener('click',()=>openHelp(true));$('closeAlert').addEventListener('click',()=>closeAlert());$('share').addEventListener('click',shareHelp);
+$('clearHistory').addEventListener('click',()=>{if(alertRecord||!confirm('ล้างประวัติการตรวจสัญญาณที่อยู่ในเครื่องนี้ทั้งหมดหรือไม่?'))return;history=[];persistHistory();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(running||requesting)stopRun('หยุดอ่านเมื่อซ่อนหน้าจอ ต้องกดเริ่มใหม่','warning');interruptAlert();}});
+window.addEventListener('pagehide',()=>{stopRun('');interruptAlert();});
+window.addEventListener('resize',draw);
+readHistory();resetSignal();updateControls();
+</script>
+<script src="fallguard-voice.js"></script>
+</body>
+</html>

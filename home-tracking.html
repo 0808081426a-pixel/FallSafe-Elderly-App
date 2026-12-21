@@ -18,7 +18,7 @@ main{max-width:780px;margin:-24px auto 0;padding:0 14px 34px;display:grid;gap:15
 .ai-box{border:1px solid #c7e1e7;background:#f2fafb;border-radius:17px;padding:14px;margin:12px 0 16px}.ai-box h3{font-size:17px}.photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.photo-actions button{font-size:14px}.photo-preview{width:100%;max-height:300px;object-fit:contain;background:#dbe8ed;border-radius:12px;margin-top:8px}.ai-evidence{margin:7px 0 0;font-size:13px;line-height:1.6;color:#315968;background:#edf5f8;padding:8px 10px;border-radius:9px;overflow-wrap:anywhere}.review{display:flex;gap:10px;align-items:flex-start;background:#fff6e6;border:1px solid #e6c78c;padding:12px;border-radius:12px;margin-top:12px;font-size:15px}.review input{width:23px;height:23px;flex:none;accent-color:#178bad}.check select[data-state=unknown]{background:#fff7e6;border-color:#e7bf80}.tag[data-kind=unknown]{background:#fff0d8;color:#864c09}@media(max-width:370px){.photo-actions{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body data-fallguard-voice="home">
 <header><div><div class="brand">🛡️ FallGuard+</div><h1>ตรวจบ้านและติดตามการปรับปรุง</h1><p>เลือกบริเวณ ตรวจทีละรายการ แล้วกลับมาประเมินซ้ำหลังปรับปรุง</p></div></header>
 <main>
 <section class="panel">
@@ -287,5 +287,6 @@ $('resetRoom').addEventListener('click',()=>{
 window.addEventListener('beforeunload',event=>{if(ROOMS.some(hasDraft)){event.preventDefault();event.returnValue='';}});
 readStore();render();
 </script>
+<script src="fallguard-voice.js"></script>
 </body>
 </html>

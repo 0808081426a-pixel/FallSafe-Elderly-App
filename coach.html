@@ -29,7 +29,7 @@ button:disabled{opacity:.48;cursor:default}.primary{background:linear-gradient(1
 @media(max-width:355px){.panel{padding:13px}.controls{grid-template-columns:1fr}.wide{grid-column:auto}.value{font-size:23px}}
 </style>
 </head>
-<body>
+<body data-fallguard-voice="coach">
 <header><div><div class="brand"><span class="smallmark" aria-hidden="true">🛡</span> FallGuard+</div><h1>โค้ชการเคลื่อนไหว</h1><p>เปิดกล้อง สังเกตข้อต่อ และนับรอบลุก–นั่งแบบเรียลไทม์</p></div></header>
 <main>
 <section class="panel intro wide-section"><div class="num" aria-hidden="true">↗</div><div><h2>ลุก–นั่งจากเก้าอี้</h2><p class="muted">ตั้งกล้องนิ่งไว้ด้านข้าง เห็นไหล่ สะโพก เข่า และข้อเท้าตลอดการเคลื่อนไหว ใช้เฉพาะการสาธิตที่ปลอดภัย</p></div></section>
@@ -240,5 +240,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&(running||
 window.addEventListener('pagehide',()=>{finish();closePose(pose);pose=null;});
 controls();
 </script>
+<script src="fallguard-voice.js"></script>
 </body>
 </html>
