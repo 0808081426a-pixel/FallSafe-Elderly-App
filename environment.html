@@ -89,6 +89,11 @@
 
 <main class="container">
   <section class="panel intro">
+    <h2>🏡 ประเมินบ้านแยกตามห้อง</h2>
+    <p>ตรวจทีละบริเวณ บันทึกจุดที่พบ และติดตามผลหลังปรับปรุงในเครื่องนี้</p>
+    <a class="back primary" href="home-tracking.html">เริ่มประเมินและติดตามผล →</a>
+  </section>
+  <section class="panel intro">
     <h2>🏠 10 ข้อประเมินบ้านเสี่ยงล้ม</h2>
     <p>ทำเครื่องหมายเฉพาะข้อที่พบในบ้านจริง จากนั้นกด “ดูผลการประเมิน” เพื่อสรุปจุดที่ควรปรับปรุง</p>
     <div class="legend">
@@ -109,8 +114,9 @@
   <select id="roomType">
     <option value="bathroom">ห้องน้ำ</option>
     <option value="bedroom">ห้องนอน</option>
-    <option value="walkway">ทางเดิน</option>
-    <option value="stairs">บันได</option>
+    <option value="walkway">ห้องนั่งเล่นและทางเดิน</option>
+    <option value="kitchen">ห้องครัว</option>
+    <option value="stairs">บันไดและทางเข้าบ้าน</option>
   </select>
 
   <input type="file" id="roomPhoto"
@@ -378,6 +384,16 @@ const result = document.getElementById('aiPhotoResult');
 const message = document.getElementById('aiPhotoMessage');
 const gallery = document.getElementById('galleryPhoto');
 let url, busy = false, selectedFile, locked = false;
+const initialRoom = new URLSearchParams(location.search).get('room');
+if (initialRoom && Array.from(room.options).some(option => option.value === initialRoom)) room.value = initialRoom;
+room.addEventListener('change', () => {
+  if (busy || locked) return;
+  input.value = gallery.value = '';
+  selectedFile = null;
+  if (url) URL.revokeObjectURL(url);
+  url = null; preview.style.display = 'none'; preview.removeAttribute('src'); result.style.display = 'none';
+  status.textContent = 'ยังไม่ได้เลือกภาพ';
+});
 async function analyze() {
   if (busy || locked) return;
   const file = selectedFile;

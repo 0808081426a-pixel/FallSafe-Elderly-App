@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#178bad">
+<title>ประเมินบ้านแยกตามห้อง | FallGuard+</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#193443;--muted:#526d7b;--blue:#178bad;--green:#28a86d;--line:#dbe9ef;--bg:#eff8fb;--soft:#f3f9fb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 Prompt,system-ui,sans-serif;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}
+header{background:linear-gradient(125deg,#218bc1,#36b491);color:white;padding:22px 18px 48px;border-radius:0 0 28px 28px}header>div{max-width:780px;margin:auto}.brand{font-size:18px;font-weight:700}h1{font-size:clamp(25px,5vw,33px);line-height:1.3;margin:16px 0 8px}header p{margin:0;font-size:15px}
+main{max-width:780px;margin:-24px auto 0;padding:0 14px 34px;display:grid;gap:15px}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 20px #22647b0a}h2{margin:0 0 8px;font-size:21px;line-height:1.45}h3{font-size:18px;margin:0 0 6px}p{margin:6px 0}.muted{color:var(--muted);font-size:14px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.metric{background:var(--soft);padding:15px;border-radius:16px;font-size:14px;color:var(--muted)}.metric strong{display:block;font-size:30px;color:var(--ink);line-height:1.3}.progress{height:9px;border-radius:99px;background:#e0edf1;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));width:0;transition:width .2s}
+.room{width:100%;display:flex;align-items:center;text-align:left;gap:12px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;margin:8px 0;color:var(--ink);cursor:pointer;font:inherit}.room[aria-pressed="true"]{border:2px solid #168dad;background:#effaff;padding:11px}.room .symbol{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:#e7f4f7;font-size:23px;flex-shrink:0}.room .detail{flex:1;min-width:0}.room .detail strong{display:block;font-weight:600}.room .detail small{display:block;font-size:13px;color:var(--muted)}.tag{font-size:12px;border-radius:99px;padding:5px 8px;background:#eaf2f6;color:#456775;white-space:nowrap}.tag[data-kind=risk]{background:#fff0d8;color:#864c09}.tag[data-kind=clear]{background:#e6f6ee;color:#186744}.tag[data-kind=follow]{background:#e7f0ff;color:#255c9c}
+.check{padding:13px 0;border-top:1px solid var(--line)}.check label{display:block;font-size:16px;font-weight:500;margin-bottom:8px}.check select{height:48px;width:100%;padding:8px 10px;font:inherit;background:#f8fbfc;color:var(--ink);border:1px solid #b7d1da;border-radius:12px}.check select[data-state=risk]{background:#fff5e8;border-color:#e7bf80}.check select[data-state=clear]{background:#ebfaf1;border-color:#8ed2b1}.check select[data-state=na]{background:#eff3f5}.before{color:#526d7b;font-size:13px;margin:5px 0 0}
+.actions{display:grid;gap:10px;margin-top:16px}.button,button.action{display:block;text-align:center;text-decoration:none;border:0;border-radius:14px;min-height:52px;padding:13px 14px;color:var(--ink);background:#e7f1f5;font:600 16px/1.5 Prompt,system-ui,sans-serif;cursor:pointer;width:100%}.button.primary,button.primary{background:linear-gradient(125deg,#238fce,#2ba983);color:white}.button.outline{border:1px solid #9bc9d4;background:white;color:#176a85}button.action:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ffcb6a;outline-offset:3px}.reset{font:inherit;color:#a63f3f;border:0;background:transparent;text-decoration:underline;cursor:pointer;padding:8px 0}.note{padding:12px;border-radius:13px;background:#f1f7fa;color:#45636f;font-size:14px}.notice{padding:12px;border-radius:13px;background:#fff4df;color:#805715;margin:8px 0}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.comparison div{padding:12px;background:#f2f8fa;border-radius:13px;text-align:center;font-size:13px}.comparison b{display:block;font-size:28px;line-height:1.3}.task-list{padding-left:24px;margin:8px 0}.task-list li{margin:5px 0}.status{min-height:25px;color:#245b67;font-size:14px;margin-top:10px}.bottom{font-size:13px;color:var(--muted)}@media(max-width:370px){.room{gap:8px;padding:9px}.room[aria-pressed="true"]{padding:8px}.room .symbol{width:33px;height:37px;font-size:19px}.tag{font-size:11px;padding:4px 5px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">🛡️ FallGuard+</div><h1>ตรวจบ้านและติดตามการปรับปรุง</h1><p>เลือกบริเวณ ตรวจทีละรายการ แล้วกลับมาประเมินซ้ำหลังปรับปรุง</p></div></header>
+<main>
+<section class="panel">
+ <h2>ภาพรวมการตรวจบ้าน</h2>
+ <p class="muted">สำหรับบ้านสาธิต 1 หลัง • นับจำนวนรายการที่พบจากการตรวจ ไม่ใช่คะแนนความเสี่ยงทางคลินิก</p>
+ <div id="storageWarning" class="notice" hidden role="alert">เบราว์เซอร์ไม่อนุญาตให้บันทึกข้อมูล ผลจะอยู่ชั่วคราวในหน้านี้เท่านั้น</div>
+ <div class="summary"><div class="metric"><strong id="roomCount">0/5</strong>บริเวณที่บันทึกแล้ว</div><div class="metric"><strong id="riskCount">—</strong>รายการที่พบล่าสุด</div></div>
+ <div class="progress" role="progressbar" aria-label="จำนวนบริเวณที่บันทึกแล้ว" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="progressFill"></span></div>
+ <p id="overviewNote" class="muted">ยังไม่มีผลการตรวจ</p>
+</section>
+<section class="panel"><h2>เลือกบริเวณที่ต้องการตรวจ</h2><div id="rooms"></div></section>
+<section class="panel" id="inspection">
+ <h2 id="roomTitle" tabindex="-1"></h2>
+ <p id="phase" class="muted"></p>
+ <a id="aiLink" class="button outline" href="environment.html#photoAssessment">📷 วิเคราะห์ภาพบริเวณนี้ด้วย AI</a>
+ <p class="muted">ใช้ AI ช่วยสังเกตได้ แต่ผลภาพไม่ถูกนำมาบันทึกเป็นคำตอบอัตโนมัติ</p>
+ <div id="checklist"></div>
+ <p id="answered" class="muted"></p>
+ <div class="actions"><button type="button" class="action primary" id="save">บันทึกผลการตรวจครั้งแรก</button></div>
+ <p id="status" class="status" role="status" aria-live="polite"></p>
+</section>
+<section class="panel" id="followPanel" hidden>
+ <h2>ติดตามผลก่อน–หลัง</h2>
+ <p id="baselineDate" class="muted"></p>
+ <div id="comparison"></div>
+ <h3>รายการที่ยังพบในการตรวจล่าสุด</h3><ul class="task-list" id="tasks"></ul>
+ <p id="taskNote" class="note"></p>
+ <button type="button" class="reset" id="resetRoom">ล้างประวัติของบริเวณนี้</button>
+</section>
+<section class="panel bottom">
+ <strong>ข้อมูลและข้อจำกัด</strong>
+ <p>เป็นต้นแบบแบบตรวจด้วยตนเองต่อยอดจากรายการประเมินบ้านเดิมของ FallGuard+ ไม่ใช่เครื่องมือที่ผ่านการตรวจสอบความตรงทางคลินิก ผลบันทึกบนเบราว์เซอร์นี้เท่านั้น ไม่ส่งขึ้น Firebase ไม่เก็บชื่อ ภาพ หรือข้อมูลบุคคล ไม่ใช้กับข้อมูลผู้เข้าร่วมวิจัยจริง</p>
+ <p>หากล้างข้อมูลเว็บไซต์หรือเปลี่ยนเครื่อง ประวัติอาจหายไป</p>
+</section>
+<a class="button primary" href="environment.html">← กลับหน้าประเมินสภาพแวดล้อม</a>
+<a class="button" href="index.html">← กลับหน้าหลัก</a>
+</main>
+<script>
+'use strict';
+const ROOMS = [
+ {id:'bedroom',name:'ห้องนอน',icon:'🛏️',items:['พื้นลื่นหรือพรมที่อาจสะดุด','สิ่งของกีดขวางข้างเตียง','แสงสว่างไม่เพียงพอ','เปิด–ปิดไฟไม่สะดวก','ความสูงของเตียงไม่เหมาะสม']},
+ {id:'bathroom',name:'ห้องน้ำ',icon:'🚿',items:['พื้นลื่นหรือเปียก','ไม่มีราวจับบริเวณที่จำเป็น','แสงสว่างไม่เพียงพอ','สิ่งของกีดขวางทางเดิน','สีพื้นและผนังแยกไม่ชัดเจน']},
+ {id:'walkway',name:'ห้องนั่งเล่นและทางเดิน',icon:'🛋️',items:['สิ่งของกีดขวางทางเดิน','พื้นลื่นหรือพรมที่อาจสะดุด','แสงสว่างไม่เพียงพอ','เปิด–ปิดไฟไม่สะดวก','อุปกรณ์ช่วยเดินวางไม่พร้อมใช้หรือชำรุด']},
+ {id:'kitchen',name:'ห้องครัว',icon:'🍳',items:['พื้นลื่นหรือเปียก','สิ่งของกีดขวางทางเดิน','แสงสว่างไม่เพียงพอ','สีพื้นและเฟอร์นิเจอร์แยกไม่ชัดเจน','มีพื้นต่างระดับที่สังเกตไม่ชัดเจน']},
+ {id:'stairs',name:'บันไดและทางเข้าบ้าน',icon:'🚪',items:['ไม่มีราวจับบริเวณบันไดหรือพื้นต่างระดับที่จำเป็น','ขั้นบันไดหรือพื้นต่างระดับไม่มีเครื่องหมายที่ชัดเจน','พื้นลื่นหรือเปียก','สิ่งของกีดขวางทางเดิน','แสงสว่างไม่เพียงพอ']}
+];
+const OPTIONS = [['','ยังไม่ตรวจ'],['risk','พบจุดเสี่ยง'],['clear','ไม่พบจากการตรวจ'],['na','ไม่เกี่ยวข้อง / ไม่มีรายการนี้']];
+const VALID = ['risk','clear','na'];
+const KEY = 'fallguard.homeTracking.v1';
+const blank=room=>room.items.map(()=>'');
+const validSnapshot=(s,room)=>s && typeof s.at==='string' && Number.isFinite(Date.parse(s.at)) && Array.isArray(s.answers) && s.answers.length===room.items.length && s.answers.every(v=>VALID.includes(v));
+const countRisk=s=>s.answers.filter(v=>v==='risk').length;
+function compare(a,b){
+ const pairs=a.answers.map((v,i)=>[v,b.answers[i]]).filter(([x,y])=>x!=='na'&&y!=='na');
+ return {n:pairs.length,before:pairs.filter(([x])=>x==='risk').length,after:pairs.filter(([,y])=>y==='risk').length,resolved:pairs.filter(([x,y])=>x==='risk'&&y==='clear').length,newRisk:pairs.filter(([x,y])=>x==='clear'&&y==='risk').length};
+}
+const $=id=>document.getElementById(id);
+let store={},drafts={},storageOK=true,selected=ROOMS[0].id;
+function readStore(){
+ try{
+  const raw=localStorage.getItem(KEY);
+  localStorage.setItem(KEY,raw||'{}');
+  const parsed=JSON.parse(raw||'{}');
+  for(const room of ROOMS){
+   let entry=parsed?.[room.id];
+   if(validSnapshot(entry?.baseline,room))store[room.id]={baseline:entry.baseline,latest:validSnapshot(entry.latest,room)?entry.latest:null};
+  }
+ }catch(e){storageOK=false;}
+ $('storageWarning').hidden=storageOK;
+}
+function persist(){
+ try{localStorage.setItem(KEY,JSON.stringify(store));storageOK=true;}
+ catch(e){storageOK=false;}
+ $('storageWarning').hidden=storageOK;
+ return storageOK;
+}
+function currentRoom(){return ROOMS.find(r=>r.id===selected);}
+function latest(entry){return entry?.latest||entry?.baseline;}
+function dateText(value){return new Date(value).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});}
+function hasDraft(room){return drafts[room.id]?.some(Boolean);}
+function draft(room){return drafts[room.id]||(drafts[room.id]=blank(room));}
+function textNode(tag,txt,cls){const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n;}
+function renderOverview(){
+ const recorded=ROOMS.filter(r=>store[r.id]?.baseline);
+ const total=recorded.reduce((sum,r)=>sum+countRisk(latest(store[r.id])),0);
+ $('roomCount').textContent=recorded.length+'/'+ROOMS.length;
+ $('riskCount').textContent=recorded.length?total:'—';
+ $('progressFill').style.width=(recorded.length/ROOMS.length*100)+'%';
+ $('progressFill').parentElement.setAttribute('aria-valuenow',recorded.length);
+ $('overviewNote').textContent=recorded.length?'นับจากผลที่บันทึกล่าสุดของแต่ละบริเวณ • ยังไม่บันทึก '+(ROOMS.length-recorded.length)+' บริเวณ':'ยังไม่มีผลการตรวจ';
+ $('rooms').replaceChildren();
+ for(const r of ROOMS){
+  const entry=store[r.id], last=latest(entry), n=last?countRisk(last):null,checked=last?last.answers.filter(x=>x!=='na').length:0;
+  const btn=textNode('button','','room');btn.type='button';btn.setAttribute('aria-pressed',String(r.id===selected));
+  const icon=textNode('span',r.icon,'symbol');icon.setAttribute('aria-hidden','true');
+  const detail=textNode('span','','detail');detail.append(textNode('strong',r.name),textNode('small',last?'พบ '+n+' รายการ • ตรวจ '+checked+' รายการ':hasDraft(r)?'รอบันทึกคำตอบ':'ยังไม่มีผลที่บันทึก'));
+  const tag=textNode('span',!last?'รอตรวจ':entry.latest?'ตรวจซ้ำแล้ว':'ตรวจแล้ว','tag');tag.dataset.kind=last?(n?'risk':checked?'clear':'follow'):'pending';
+  btn.append(icon,detail,tag);btn.addEventListener('click',()=>{selected=r.id;render();$('roomTitle').focus({preventScroll:true});$('inspection').scrollIntoView({behavior:'smooth',block:'start'});});
+  $('rooms').append(btn);
+ }
+}
+function updateSave(){
+ const a=draft(currentRoom()),n=a.filter(v=>VALID.includes(v)).length;
+ $('answered').textContent='ตอบแล้ว '+n+'/'+a.length+' รายการ';
+ $('save').disabled=n!==a.length;
+}
+function renderInspection(){
+ const room=currentRoom(),entry=store[room.id],a=draft(room);
+ $('roomTitle').textContent=room.icon+' '+room.name;
+ $('phase').textContent=entry?'ตรวจซ้ำ: เลือกผลจากการตรวจรอบปัจจุบัน ไม่ได้ใช้คำตอบครั้งก่อนโดยอัตโนมัติ':'ตรวจครั้งแรก: เลือกคำตอบให้ครบทุกข้อ';
+ $('aiLink').href='environment.html?room='+encodeURIComponent(room.id)+'#photoAssessment';
+ $('checklist').replaceChildren();$('status').textContent='';
+ room.items.forEach((item,i)=>{
+  const row=textNode('div','','check');const id='item-'+i;
+  const label=textNode('label',item);label.htmlFor=id;
+  const sel=document.createElement('select');sel.id=id;
+  for(const [value,label] of OPTIONS){const option=document.createElement('option');option.value=value;option.textContent=label;sel.append(option);}
+  sel.value=a[i];sel.dataset.state=a[i];
+  sel.addEventListener('change',()=>{a[i]=sel.value;sel.dataset.state=sel.value;updateSave();$('status').textContent='';});
+  row.append(label,sel);
+  if(entry){const old=OPTIONS.find(([v])=>v===entry.baseline.answers[i])[1];row.append(textNode('p','ครั้งแรก: '+old,'before'));}
+  $('checklist').append(row);
+ });
+ $('save').textContent=entry?'บันทึกผลการตรวจซ้ำ':'บันทึกผลการตรวจครั้งแรก';updateSave();
+}
+function renderFollow(){
+ const room=currentRoom(),entry=store[room.id];
+ $('followPanel').hidden=!entry;if(!entry)return;
+ const base=entry.baseline,last=latest(entry);
+ $('baselineDate').textContent='บันทึกครั้งแรก: '+dateText(base.at)+(entry.latest?' • ตรวจซ้ำล่าสุด: '+dateText(last.at):'');
+ const c=$('comparison');c.replaceChildren();
+ if(entry.latest){
+  const s=compare(base,last);
+  if(s.n){const grid=textNode('div','','comparison');
+    for(const [value,label] of [[s.before,'ก่อนปรับปรุง (ครั้งแรก)'],[s.after,'หลังปรับปรุง (ล่าสุด)']]){let tile=textNode('div','');tile.append(textNode('b',String(value)),textNode('span',label));grid.append(tile);}
+    c.append(grid,textNode('p','เปรียบเทียบ '+s.n+' รายการที่เกี่ยวข้องทั้งสองรอบ • ไม่พบแล้ว '+s.resolved+' รายการ • พบใหม่ '+s.newRisk+' รายการ','muted'));
+  }else c.append(textNode('p','ไม่มีรายการที่เกี่ยวข้องร่วมกันทั้งสองรอบ จึงเปรียบเทียบก่อน–หลังไม่ได้','note'));
+ }else c.append(textNode('p','ครั้งแรกพบ '+countRisk(base)+' รายการ • รอการตรวจซ้ำเพื่อเปรียบเทียบ','note'));
+ const tasks=$('tasks');tasks.replaceChildren();room.items.forEach((item,i)=>{if(last.answers[i]==='risk')tasks.append(textNode('li',item));});
+ if(!tasks.children.length)tasks.append(textNode('li','ไม่มีรายการที่ระบุว่าพบจุดเสี่ยงในรอบล่าสุด'));
+ const checked=last.answers.filter(v=>v!=='na').length;
+ $('taskNote').textContent=checked?'ผลนี้จำกัดเฉพาะ '+checked+' รายการที่เกี่ยวข้องและถูกตรวจในรอบล่าสุด ไม่ได้ยืนยันว่าบริเวณนี้ปลอดภัยทั้งหมด':'ทุกข้อถูกระบุว่าไม่เกี่ยวข้อง จึงยังสรุปความปลอดภัยของบริเวณนี้ไม่ได้';
+}
+function render(){renderOverview();renderInspection();renderFollow();}
+$('save').addEventListener('click',()=>{
+ const room=currentRoom(),a=draft(room);
+ if(!a.every(v=>VALID.includes(v)))return;
+ const snap={at:new Date().toISOString(),answers:[...a]};
+ if(store[room.id])store[room.id].latest=snap;else store[room.id]={baseline:snap,latest:null};
+ drafts[room.id]=blank(room);
+ const saved=persist();render();
+ $('status').textContent=saved?'บันทึกผลแล้ว ✓':'บันทึกชั่วคราวแล้ว (เครื่องนี้ไม่อนุญาตให้เก็บข้อมูล)';
+ $('followPanel').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('resetRoom').addEventListener('click',()=>{
+ if(!confirm('ล้างผลครั้งแรกและผลตรวจซ้ำของบริเวณนี้ทั้งหมดหรือไม่?'))return;
+ delete store[selected];delete drafts[selected];const saved=persist();render();
+ $('status').textContent=saved?'ล้างประวัติแล้ว':'ล้างในหน้านี้แล้ว แต่ไม่สามารถแก้ไขข้อมูลที่เก็บในเบราว์เซอร์ได้';
+});
+window.addEventListener('beforeunload',event=>{if(ROOMS.some(hasDraft)){event.preventDefault();event.returnValue='';}});
+readStore();render();
+</script>
+</body>
+</html>
