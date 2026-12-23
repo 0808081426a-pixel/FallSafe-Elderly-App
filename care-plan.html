@@ -130,7 +130,7 @@ function readSources(){
   risk=['สูง','ต่ำ'].includes(value)?value:'';
   const raw=localStorage.getItem('fallguard-hfhat28-demo-v1');
   let code=new URLSearchParams(location.search).get('house')||localStorage.getItem('fallguard-hfhat28-current-house')||'DEMO01';if(!/^[A-Z0-9][A-Z0-9_-]{0,23}$/.test(code))code='DEMO01';
-  home=deriveHome(raw?JSON.parse(raw):null,code);sourceWarning='ผลบ้าน 28 ข้อ • รหัส '+code+' • ประวัติแบบเดิมดูได้จากหน้าติดตามผล';
+  home=deriveHome(raw?JSON.parse(raw):null,code);sourceWarning='ผลตรวจจริง 28 ข้อสำหรับผู้ประเมิน (ไม่ใช่ผล AI จากภาพ) • รหัส '+code+' • ประวัติแบบเดิมดูได้จากหน้าติดตามผล';
   if(home.invalid.length)sourceWarning='บางบริเวณมีข้อมูลไม่ครบ กรุณากลับไปตรวจและบันทึกใหม่';
  }catch{home=deriveHome(null);sourceWarning='ไม่สามารถอ่านผลประเมินบ้านที่เก็บไว้ กรุณาตรวจสอบเบราว์เซอร์';}
 }
