@@ -17,13 +17,13 @@ main{max-width:780px;margin:-24px auto 0;padding:0 14px 34px;display:grid;gap:15
 
 .ai-box{border:1px solid #c7e1e7;background:#f2fafb;border-radius:17px;padding:14px;margin:12px 0 16px}.ai-box h3{font-size:17px}.photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.photo-actions button{font-size:14px}.photo-preview{width:100%;max-height:300px;object-fit:contain;background:#dbe8ed;border-radius:12px;margin-top:8px}.ai-evidence{margin:7px 0 0;font-size:13px;line-height:1.6;color:#315968;background:#edf5f8;padding:8px 10px;border-radius:9px;overflow-wrap:anywhere}.review{display:flex;gap:10px;align-items:flex-start;background:#fff6e6;border:1px solid #e6c78c;padding:12px;border-radius:12px;margin-top:12px;font-size:15px}.review input{width:23px;height:23px;flex:none;accent-color:#178bad}.check select[data-state=unknown]{background:#fff7e6;border-color:#e7bf80}.tag[data-kind=unknown]{background:#fff0d8;color:#864c09}@media(max-width:370px){.photo-actions{grid-template-columns:1fr}}
 </style>
-<script src="person-context.js"></script><script>FG.requirePerson();</script></head>
+<script src="photo-score.js"></script><script src="person-context.js"></script><script>FG.requirePerson();</script></head>
 
 <body><header><div><div class="brand">🛡️ FallGuard+</div><h1>ผลและติดตามรายบุคคล</h1><p>ผลการประเมินทั้งหมดของผู้ที่เลือก</p></div></header>
 <main>
 <section class="panel"><div id="fgPerson" role="status"></div></section>
 <section class="panel"><h2>📋 ความเสี่ยงต่อการหกล้ม</h2><div id="fratSummary" role="status">กำลังโหลดประวัติจาก Firebase...</div><div id="fratHistory"></div><a class="button primary" href="assessment.html">ประเมินความเสี่ยง</a></section>
-<section class="panel"><h2>🏠 ผลประเมินบ้านก่อน–หลัง</h2><div id="photoSummary"></div><p class="muted">จำนวนจุดที่ AI สังเกตจากภาพ ไม่ใช่คะแนนทำนายการหกล้ม เปรียบเทียบเมื่อถ่ายบริเวณเดิมและยืนยันความใกล้เคียงของภาพเท่านั้น</p><a class="button primary" href="environment.html#photoAssessment">ถ่ายภาพประเมินบ้าน</a></section>
+<section class="panel"><h2>🏠 ผลประเมินบ้านก่อน–หลัง</h2><div id="photoSummary"></div><p class="muted">เกณฑ์คะแนนจากภาพ 6 ด้านที่ผู้พัฒนาประยุกต์จาก Thai-HFHAT-SF (Lektip et al., 2022) ไม่ใช่คะแนนต้นฉบับหรือคะแนนทำนายการหกล้ม เปรียบเทียบเมื่อถ่ายบริเวณเดิมและยืนยันความใกล้เคียงของภาพเท่านั้น</p><a class="button primary" href="environment.html#photoAssessment">ถ่ายภาพประเมินบ้าน</a></section>
 <section class="panel"><h2>📷 ผลสังเกตท่าทางล่าสุด (ถ้ามี)</h2><div id="postureSummary" style="white-space:pre-wrap;overflow-wrap:anywhere"></div><a class="button outline" href="exercise.html">ดูวิดีโอออกกำลังกายและประเมินท่าทาง</a></section>
 <section class="panel bottom">ประวัติแบบประเมินบุคคลอยู่ใน Firebase ภายใต้บัญชีสาธิตเดิม ส่วนภาพและผลสังเกตท่าทางเก็บแยกตามรายชื่อในเบราว์เซอร์เครื่องนี้ ไม่ซิงค์ข้ามเครื่อง ข้อมูลเดิมที่ไม่ระบุเจ้าของยังคงอยู่ แต่ไม่นำมารวมในผลรายบุคคล ไม่ใช้ข้อมูลผู้ป่วยจริง</section>
 <a class="button" href="index.html">← กลับหน้าหลัก</a></main>
@@ -34,8 +34,8 @@ function appendText(root,tag,value){const e=document.createElement(tag);e.textCo
 const photos=FG.read('photo-evidence-v2',{}), root=document.getElementById('photoSummary');
 for(const [room,name] of Object.entries(rooms)){const pair=photos['DEMO01:'+room];if(!pair)continue;
  const box=document.createElement('div');box.className='note';box.style.margin='10px 0';root.append(box);appendText(box,'h3',name);
- for(const [phase,title] of [['before','ก่อน'],['after','หลัง']]){const x=pair[phase];appendText(box,'p',title+': '+(x?.method==='quick-v1'&&Array.isArray(x.hazards)?'AI สังเกต '+x.hazards.length+' จุด':'ยังไม่มีภาพ'));if(x?.hazards)for(const h of x.hazards)appendText(box,'p','• '+h.name+' — '+h.advice);}
- if(pair.before?.method==='quick-v1'&&pair.after?.method==='quick-v1'){const d=pair.before.hazards.length-pair.after.hazards.length;appendText(box,'strong',pair.comparable?'จำนวนข้อสังเกต'+(d>0?'ลดลง '+d+' จุด':d<0?'เพิ่มขึ้น '+(-d)+' จุด':'เท่ากัน'):'ยังไม่ยืนยันว่าภาพเปรียบเทียบกันได้');}
+ for(const [phase,title] of [['before','ครั้งที่ 1 ก่อน'],['after','ครั้งที่ 2 หลัง']]){const x=pair[phase];appendText(box,'strong',title+': '+(x?FGPhotoScore.label(FGPhotoScore.score(x)):'ยังไม่มีภาพ'));if(x&&room==='bedroom')appendText(box,'p',FGPhotoScore.bedText(x.bedCheck));if(x?.hazards)for(const h of x.hazards)appendText(box,'p','• '+h.name+' — '+h.advice);}
+ if(pair.before&&pair.after)appendText(box,'p',FGPhotoScore.compare(pair).text);
  const link=appendText(box,'a','ดูภาพและติดตามบริเวณนี้ →');link.href='environment.html?room='+room+'#photoComparison';
 }
 if(!root.children.length)appendText(root,'p','ยังไม่มีผลประเมินบ้านของรายชื่อนี้');
