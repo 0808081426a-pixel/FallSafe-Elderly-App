@@ -83,29 +83,18 @@
   <div class="top-inner">
     <div class="brand">🛡️ FallGuard+</div>
     <h1>แบบประเมินสภาพแวดล้อมภายในบ้าน</h1>
-    <p>เลือกข้อที่พบว่าเป็นความเสี่ยง ระบบจะแสดงคำแนะนำเฉพาะจุด พร้อมตัวอย่างก่อน–หลังเพื่อช่วยปรับบ้านให้ปลอดภัยสำหรับผู้สูงอายุ</p>
+    <p>ใช้ภาพและคำตอบ 28 ข้อชุดเดียว เพื่อติดตามสิ่งที่ควรปรับปรุงก่อน–หลัง</p>
   </div>
 </header>
 
 <main class="container">
   <section class="panel intro">
-    <h2>🏡 ประเมินบ้านแยกตามห้อง</h2>
-    <p>ตรวจทีละบริเวณ บันทึกจุดที่พบ และติดตามผลหลังปรับปรุงในเครื่องนี้</p>
-    <a class="back primary" href="home-tracking.html">เริ่มประเมินและติดตามผล →</a>
+    <h2>🏡 ประเมินบ้านด้วย AI และติดตามผล 28 ข้อ</h2>
+    <p>เลือกบริเวณ ถ่ายภาพ ตรวจยืนยันคำตอบ และดูคะแนนก่อน–หลังจากชุดเดียว</p>
+    <a class="back primary" href="#photoAssessment">เริ่มประเมิน →</a>
+    <a class="back secondary" href="home-tracking.html">ดูประวัติและติดตามผล</a>
+    <a class="back secondary" href="#homeGuide">ดูภาพตัวอย่างและคำแนะนำ</a>
   </section>
-  <section class="panel intro">
-    <h2>🏠 10 ข้อประเมินบ้านเสี่ยงล้ม (แบบเดิม)</h2>
-    <a href="#photoAssessment" class="back primary" style="margin:8px 0 14px">📷 เริ่มประเมิน AI และคะแนน 28 ข้อ →</a>
-    <p>ทำเครื่องหมายเฉพาะข้อที่พบในบ้านจริง จากนั้นกด “ดูผลการประเมิน” เพื่อสรุปจุดที่ควรปรับปรุง</p>
-    <div class="legend">
-      <span class="chip blue">แตะเพื่อเลือก</span>
-      <span class="chip green">แสดงคำแนะนำทันที</span>
-      <span class="chip yellow">มีตัวอย่างก่อน–หลัง</span>
-    </div>
-  </section>
-
-  <form id="homeForm"></form>
-
 <!-- เพิ่มส่วนถ่ายภาพสำหรับประเมินสิ่งแวดล้อม -->
 <section class="panel" id="photoAssessment" style="padding:20px">
   <h2>📷 ถ่ายภาพประเมินสิ่งแวดล้อม</h2>
@@ -158,15 +147,13 @@
   <h3>ผลการวิเคราะห์ความเสี่ยงจากภาพ</h3>
   <p id="aiPhotoMessage" style="white-space:pre-wrap;line-height:1.8" aria-live="polite">กำลังรอผลวิเคราะห์</p>
 <div id="riskReview" hidden>
-  <h3>ตรวจสอบจุดเสี่ยงที่ AI เสนอ</h3><p>กรอบแดงเป็นตำแหน่งโดยประมาณ โปรดตรวจสอบสถานที่จริงก่อนยืนยัน</p>
-  <div id="riskList"></div><p id="riskTotal" aria-live="polite"></p>
-  <label for="spotName">รหัสบริเวณเดิม (ไม่ใช้ชื่อหรือข้อมูลส่วนตัว)</label><input id="spotName" maxlength="40" value="A1" style="width:100%;padding:12px">
-  <label><input type="checkbox" id="reviewConfirmed"> ตรวจสอบทุกรายการแล้ว และภาพครอบคลุมบริเวณที่ต้องการเปรียบเทียบ</label>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button type="button" class="primary" id="saveBefore">บันทึกก่อนปรับปรุง</button><button type="button" class="primary" id="saveAfter">บันทึกหลังปรับปรุง</button></div>
+  <h3>ข้อสังเกตและคำแนะนำจากภาพ</h3><p>กรอบแดงเป็นตำแหน่งโดยประมาณ ไม่ใช้จำนวนกรอบคิดคะแนน ให้ยืนยันเฉพาะคำตอบในแบบประเมิน 28 ข้อด้านล่าง</p>
+  <div id="riskList"></div>
+  <a href="#hf28" class="back primary">ตรวจคำตอบ 28 ข้อและดูคะแนน ↓</a>
   <p id="saveRiskStatus" role="status"></p>
 </div>
 </section>
-<section class="panel" style="padding:16px;margin-top:16px"><h3>เปรียบเทียบจุดเสี่ยงก่อน–หลัง</h3><p>เลือกห้องและใช้รหัสบริเวณเดียวกัน ถ่ายมุมเดิม แสงใกล้เคียงกัน เปรียบเทียบจำนวนจุดที่ยืนยัน ไม่ใช่คะแนนความเสี่ยงทางคลินิก</p><div id="riskCompare"></div><button type="button" id="clearRiskPair" class="secondary">ลบข้อมูลเปรียบเทียบบริเวณนี้</button><p>ข้อมูลและภาพสาธิตเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น</p></section>
+<details class="panel" style="padding:16px;margin-top:16px"><summary style="font-weight:700">ภาพประกอบก่อน–หลังของบริเวณนี้</summary><p>ภาพที่บันทึกอัตโนมัติจากผล AI เป็นหลักฐานสาธิตประกอบ ไม่ใช่คะแนน ใช้รหัสบ้านเดิม เลือกห้องเดิมและถ่ายมุมเดิม</p><div id="riskCompare"></div><button type="button" id="clearRiskPair" class="secondary">ลบเฉพาะภาพประกอบบริเวณนี้</button><details><summary>ภาพเปรียบเทียบจากระบบเก่า (อ่านอย่างเดียว)</summary><div id="legacyPhotos"></div></details></details>
 </section>
 <section class="panel" id="hf28" style="padding:16px;margin-top:16px">
   <h2>ประเมินสภาพแวดล้อม 28 ข้อ (Thai-HFHAT-SF)</h2>
@@ -177,27 +164,18 @@
   <div class="panel" style="padding:14px;margin-top:18px;background:#f0fafa">
     <h3>คะแนนก่อน–หลัง</h3>
     <div id="hfScores" aria-live="polite"></div>
-    <p>เกณฑ์สาธิตของแอป: พบความเสี่ยง 1 คะแนน ไม่พบเมื่อยืนยันแล้ว 0 คะแนน; ไม่ทราบ/ไม่เกี่ยวข้องไม่นำไปรวม คะแนนเต็ม 28 เมื่อยืนยันครบทุกข้อที่ให้คะแนนได้ เปรียบเทียบเฉพาะข้อเดียวกันที่ยืนยันทั้งสองช่วง ไม่ใช่ความน่าจะเป็นที่จะหกล้ม</p>
+    <h3>รายการที่ควรปรับปรุง (ช่วงที่เลือก)</h3><div id="hfRiskTasks"></div>
+    <p>เกณฑ์สาธิตของแอป: พบความเสี่ยง 1 คะแนน ไม่พบเมื่อยืนยันแล้ว 0 คะแนน; ไม่ทราบ/ไม่เกี่ยวข้องไม่นำไปรวม คะแนนเต็ม 28 เมื่อยืนยันครบทั้ง 28 ข้อ เปรียบเทียบเฉพาะข้อเดียวกันที่ยืนยันทั้งสองช่วง ไม่ใช่ความน่าจะเป็นที่จะหกล้ม</p>
   </div>
   <button type="button" class="secondary" id="hfClear" style="margin-top:12px;width:100%">ล้างคำตอบ 28 ข้อของช่วงที่เลือก</button>
   <p style="font-size:14px">เก็บเฉพาะข้อมูลสาธิตบนเครื่องนี้ ไม่ส่งคะแนนไป Firebase และไม่ใช่เครื่องมือประเมินทางคลินิกที่ผ่านการตรวจสอบในรูปแบบ AI</p>
 </section>
 
-  <div class="actions">
-    <button type="button" class="primary" id="evaluateBtn">ดูผลการประเมิน</button>
-    <button type="button" class="secondary" id="resetBtn">ล้างคำตอบ</button>
-  </div>
-
-  <section class="panel result" id="resultBox" aria-live="polite">
-    <div id="resultIcon" style="font-size:44px"></div>
-    <div class="score"><span id="riskCount">0</span>/10</div>
-    <div class="level" id="riskLevel"></div>
-    <p id="riskText"></p>
-    <div class="picked">
-      <h3>รายการที่ควรปรับปรุง</h3>
-      <ol id="pickedList"></ol>
-    </div>
-  </section>
+  <details class="panel intro" id="homeGuide">
+    <summary style="font-size:20px;font-weight:700;color:#176b95">🏠 ภาพตัวอย่างและคำแนะนำในการปรับบ้าน</summary>
+    <p>แตะหัวข้อเพื่อดูวิธีปรับปรุงและภาพก่อน–หลัง เป็นคลังความรู้ ไม่ต้องตอบเพิ่มและไม่นำมาคิดคะแนน</p>
+    <div id="homeForm"></div>
+  </details>
 
   <section class="panel source">
     <strong>หมายเหตุ:</strong> แบบประเมินนี้ใช้เพื่อคัดกรองและให้ความรู้เบื้องต้น ไม่ใช้แทนการประเมินโดยบุคลากรสุขภาพ<br><br>
@@ -348,7 +326,7 @@ items.forEach((item,i)=>{
         <div class="q-title">${item.title}</div>
         <div class="hint">${item.hint}</div>
       </label>
-      <input class="toggle" type="checkbox" name="risk" value="${i}" aria-label="เลือกข้อ ${i+1}">
+      <button type="button" class="guide-toggle secondary" style="font-size:14px;padding:8px" aria-expanded="false">ดูคำแนะนำ</button>
     </div>
     <div class="mini-visual">${item.visuals.map(v=>`<div class="visual-card">${v}</div>`).join("")}</div>
     <div class="advice">
@@ -356,12 +334,9 @@ items.forEach((item,i)=>{
       <ul>${item.advice.map(a=>`<li>${a}</li>`).join("")}</ul>
       <button type="button" class="more-btn" data-i="${i}">ดูตัวอย่างก่อน–หลัง</button>
     </div>`;
-  const box=card.querySelector(".toggle");
-  card.querySelector(".q-main").addEventListener("click",(e)=>{
-    if(e.target!==box){box.checked=!box.checked}
-    card.classList.toggle("selected",box.checked);
-  });
-  box.addEventListener("change",()=>card.classList.toggle("selected",box.checked));
+  const box=card.querySelector(".guide-toggle");
+  card.id="guide-"+i;
+  box.addEventListener("click",()=>{const opened=card.classList.toggle("selected");box.setAttribute("aria-expanded",String(opened));box.textContent=opened?"ซ่อนคำแนะนำ":"ดูคำแนะนำ";});
   form.appendChild(card);
 });
 
@@ -380,31 +355,6 @@ document.addEventListener("click",(e)=>{
 document.getElementById("closeModal").onclick=()=>modal.classList.remove("show");
 modal.addEventListener("click",(e)=>{if(e.target===modal)modal.classList.remove("show")});
 
-document.getElementById("evaluateBtn").addEventListener("click",()=>{
-  const selected=[...document.querySelectorAll('input[name="risk"]:checked')].map(x=>Number(x.value));
-  const n=selected.length;
-  let icon,level,text;
-  if(n<=2){icon="🟢";level="ความเสี่ยงต่ำ";text="สภาพแวดล้อมโดยรวมค่อนข้างปลอดภัย ควรแก้ไขจุดที่พบและประเมินซ้ำเป็นระยะ";}
-  else if(n<=4){icon="🟡";level="ความเสี่ยงปานกลาง";text="ควรปรับปรุงจุดเสี่ยงตามรายการที่เลือก เพื่อลดโอกาสสะดุด ลื่น หรือหกล้ม";}
-  else{icon="🔴";level="ความเสี่ยงสูง";text="ควรเร่งปรับสภาพแวดล้อม และขอคำแนะนำจากบุคลากรสุขภาพ โดยเฉพาะเมื่อผู้สูงอายุเคยหกล้มหรือเดินไม่มั่นคง";}
-  document.getElementById("resultIcon").textContent=icon;
-  document.getElementById("riskCount").textContent=n;
-  document.getElementById("riskLevel").textContent=level;
-  document.getElementById("riskText").textContent=text;
-  document.getElementById("pickedList").innerHTML=selected.length
-    ? selected.map(i=>`<li>${items[i].title}</li>`).join("")
-    : "<li>ไม่พบรายการเสี่ยงจากคำตอบครั้งนี้</li>";
-  const result=document.getElementById("resultBox");
-  result.classList.add("show");
-  result.scrollIntoView({behavior:"smooth",block:"start"});
-});
-
-document.getElementById("resetBtn").addEventListener("click",()=>{
-  form.reset();
-  document.querySelectorAll(".question").forEach(x=>x.classList.remove("selected"));
-  document.getElementById("resultBox").classList.remove("show");
-  window.scrollTo({top:0,behavior:"smooth"});
-});
 </script>
 <script src="speech.js"></script>
 
@@ -423,6 +373,7 @@ const options=[['','ยังไม่ประเมิน / ไม่แน่
 const key='fallguard-hfhat28-demo-v1', $=id=>document.getElementById(id);
 const house=$('hfHouse'), phase=$('hfPhase'), root=$('hfGroups'), status=$('hfStatus');
 let data={}, pending={}, activeGroup=0, storageError=false;
+try{const q=new URLSearchParams(location.search).get('house')||localStorage.getItem('fallguard-hfhat28-current-house');if(q&&/^[A-Z0-9][A-Z0-9_-]{0,23}$/.test(q))house.value=q;}catch{}
 try{const raw=JSON.parse(localStorage.getItem(key)||'{}');if(raw&&typeof raw==='object'&&!Array.isArray(raw))data=raw;}catch{storageError=true;}
 function code(){const s=house.value.trim().toUpperCase();return /^[A-Z0-9][A-Z0-9_-]{0,23}$/.test(s)?s:'';}
 function validValue(v){return ['risk','safe','na'].includes(v);}
@@ -432,10 +383,17 @@ function saveAnswer(id,value){const c=code();if(!c){status.textContent='กร�
  const old=data[c]||{}, cur=old[phase.value]||{}, answers={...cur.answers};
  if(validValue(value))answers[id]=value;else delete answers[id];
  const next={...data,[c]:{...old,[phase.value]:{answers,date:new Date().toISOString()}}};
- try{localStorage.setItem(key,JSON.stringify(next));data=next;storageError=false;return true;}catch{storageError=true;status.textContent='ไม่สามารถบันทึกลงเบราว์เซอร์ได้ คำตอบใหม่ยังไม่ถูกบันทึก';return false;}}
+ try{localStorage.setItem(key,JSON.stringify(next));data=next;storageError=false;try{localStorage.setItem('fallguard-hfhat28-current-house',c);}catch{}return true;}catch{storageError=true;status.textContent='ไม่สามารถบันทึกลงเบราว์เซอร์ได้ คำตอบใหม่ยังไม่ถูกบันทึก';return false;}}
 function stats(a){const vals=labels.map((_,i)=>a[i+1]);return {risk:vals.filter(v=>v==='risk').length,resolved:vals.filter(v=>v==='risk'||v==='safe').length,na:vals.filter(v=>v==='na').length};}
 function compare(a,b){const common=labels.map((_,i)=>i+1).filter(i=>['risk','safe'].includes(a[i])&&['risk','safe'].includes(b[i]));return {n:common.length,before:common.filter(i=>a[i]==='risk').length,after:common.filter(i=>b[i]==='risk').length};}
-function renderScores(){const wrap=$('hfScores');wrap.replaceChildren();const c=code();if(!c){text('p','กรุณาระบุรหัสบ้านสาธิตที่ถูกต้อง',wrap);return;}
+function renderTasks(){const target=$('hfRiskTasks');target.replaceChildren();const a=dataset();const st=stats(a);if(!st.resolved){text('p','ยังไม่มีคำตอบที่ยืนยัน จึงยังสรุปจุดเสี่ยงไม่ได้',target);return;}
+ const map=[3,1,8,2,1,null,4,7,5,5,5,5,3,1,8,null,3,8,2,1,8,8,null,1,2,8,8,null];
+ const own={6:'จัดของที่ใช้ประจำไว้ในระดับหยิบถึงโดยไม่ต้องปีนหรือก้มมาก',16:'จัดของให้หยิบถึงสะดวกโดยไม่ต้องปีนหรือก้มมาก',23:'ตรวจว่ารองเท้าพอดี มั่นคง และเหมาะกับการเดิน',28:'จัดพื้นที่สัตว์เลี้ยงไม่ให้กีดขวางทางเดิน'};
+ labels.forEach((label,i)=>{if(a[i+1]!=='risk')return;const row=text('div','',target);row.style.cssText='border-top:1px solid #dcebf2;padding:10px 0';text('strong',(i+1)+'. '+label,row);if(own[i+1])text('p',own[i+1],row);if(map[i]!==null){const bt=text('button','ดูคำแนะนำและภาพตัวอย่าง',row);bt.type='button';bt.className='secondary';bt.style.fontSize='14px';bt.onclick=()=>{const guide=$('homeGuide'),card=$('guide-'+map[i]);guide.open=true;if(card){card.classList.add('selected');const b=card.querySelector('.guide-toggle');b.setAttribute('aria-expanded','true');b.textContent='ซ่อนคำแนะนำ';card.scrollIntoView({behavior:'smooth',block:'center'});}};}});
+ if(!st.risk)text('p','ไม่พบจุดเสี่ยงในข้อที่ตรวจยืนยัน '+st.resolved+' ข้อเท่านั้น ไม่ได้ยืนยันว่าบ้านปลอดภัยทั้งหมด',target);
+ if(st.resolved+st.na<28)text('p','ยังต้องตรวจเพิ่มเติม '+(28-st.resolved-st.na)+' ข้อ',target);
+}
+function renderScores(){renderTasks();const wrap=$('hfScores');wrap.replaceChildren();const c=code();if(!c){text('p','กรุณาระบุรหัสบ้านสาธิตที่ถูกต้อง',wrap);return;}
  const a=dataset(c,'before'),b=dataset(c,'after'),s1=stats(a),s2=stats(b);
  const chart=text('div','',wrap);chart.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px';
  for(const [label,s,p] of [['ก่อนปรับปรุง',s1,'before'],['หลังปรับปรุง',s2,'after']]){const card=text('div','',chart);card.style.cssText='background:white;border-radius:12px;padding:12px;overflow-wrap:anywhere';
@@ -460,12 +418,13 @@ function render(){root.replaceChildren();const a=dataset();$('hfContext').textCo
  $('hfAccept').hidden=!Object.keys(pending).length;renderScores();
  if(storageError&&!status.textContent)status.textContent='เบราว์เซอร์ไม่สามารถอ่านหรือเก็บข้อมูลได้';
 }
-function contextChanged(){pending={};status.textContent='';render();}
+function contextChanged(){pending={};status.textContent='';if(code())try{localStorage.setItem('fallguard-hfhat28-current-house',code());}catch{}render();}
 house.addEventListener('change',contextChanged);phase.addEventListener('change',contextChanged);
 $('hfAccept').onclick=()=>{if(!confirm('คุณตรวจสถานที่จริงและยืนยันคำตอบที่ AI เสนอทั้งหมดแล้วหรือไม่? การเห็นเพียงส่วนเดียวไม่เพียงพอที่จะยืนยันว่าไม่มีความเสี่ยงทั้งบริเวณ'))return;
  for(const [id,v] of Object.entries(pending)){if(saveAnswer(id,v.value))delete pending[id];else break;}if(!storageError)status.textContent='บันทึกคำตอบที่ยืนยันแล้ว';render();};
 $('hfClear').onclick=()=>{const c=code();if(!c||!confirm('ล้างเฉพาะคำตอบ 28 ข้อของรหัสบ้านและช่วงที่เลือกหรือไม่?'))return;const old=data[c]||{};const next={...data,[c]:{...old,[phase.value]:{answers:{},date:new Date().toISOString()}}};try{localStorage.setItem(key,JSON.stringify(next));data=next;pending={};storageError=false;status.textContent='ล้างแล้ว';}catch{status.textContent='ล้างไม่สำเร็จ';}render();};
 window.hf28={
+ context(){return {c:code(),p:phase.value};},
  capture(room){const c=code();pending={};render();return {c,p:phase.value,room,ids:allowed[room]||[]};},
  lock(v){house.disabled=phase.disabled=v;},
  prompt(ctx){return ' เพิ่มฟิลด์ "checks": [{"id":4,"value":"risk","evidence":"หลักฐานสั้น"}] เฉพาะรหัสต่อไปนี้ '+ctx.ids.map(i=>i+':'+labels[i-1]).join('; ')+' (ไม่เกิน 5 รายการ) value risk หากพบความเสี่ยงจากสิ่งที่เห็นจริง หรือ safe หากยืนยันจากภาพได้ชัดเจนเฉพาะบริเวณที่เห็น; ถ้าไม่แน่ใจ/มองไม่เห็น ให้ละเว้น ห้ามอนุมานว่าบ้านทั้งหลังปลอดภัย ห้ามตัดสินความแข็งแรง ความลื่น ความสว่าง หรือพฤติกรรมจากภาพ ห้ามใช้รหัสอื่น เหตุผลสั้นมาก ไม่เกิน 8 คำ และเขียนรายละเอียด hazards กระชับเพื่อให้ JSON สมบูรณ์ ถ้าภาพใช้ไม่ได้ checks=[]';},
@@ -497,11 +456,12 @@ const gallery = document.getElementById('galleryPhoto');
 let url, busy = false, selectedFile, locked = false;
 const $ = id => document.getElementById(id);
 let hazards = [], photoData = '', usable = false;
-const storageKey = 'fallguard-photo-pairs-v1';
-const pairKey = () => room.value + ':' + $('spotName').value.trim();
+const storageKey = 'fallguard-photo-evidence-v2';
+const legacyKey='fallguard-photo-pairs-v1';
+const pairKey = () => window.hf28.context().c + ':' + room.value;
 function readPairs(){try{return JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{return {}}}
 function el(tag,text,parent){const node=document.createElement(tag);node.textContent=text;if(parent)parent.append(node);return node;}
-function clearReview(){window.hf28.clear();hazards=[];photoData='';usable=false;$('riskReview').hidden=true;$('riskBoxes').replaceChildren();$('reviewConfirmed').checked=false;$('saveRiskStatus').textContent='';}
+function clearReview(){window.hf28.clear();hazards=[];photoData='';usable=false;$('riskReview').hidden=true;$('riskBoxes').replaceChildren();$('saveRiskStatus').textContent='';}
 function parseAnswer(answer){
  const raw=JSON.parse(answer.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));
  if(typeof raw.usable!=='boolean'||!Array.isArray(raw.hazards)||typeof raw.limitations!=='string')throw Error('ผลวิเคราะห์ภาพไม่ครบ');
@@ -512,16 +472,16 @@ function parseAnswer(answer){
  list.push({name:h.name.slice(0,180),location:h.location.slice(0,180),reason:h.reason.slice(0,400),advice:h.advice.slice(0,400),box:valid?b:null,confirmed:false});}
  return {usable:raw.usable,hazards:list,limitations:raw.limitations,checks:raw.checks};
 }
-function updateCount(){$('riskTotal').textContent='AI เสนอ '+hazards.length+' จุด • ยืนยันแล้ว '+hazards.filter(h=>h.confirmed).length+' จุด';$('reviewConfirmed').checked=false;}
 function renderReview(){const list=$('riskList'), boxes=$('riskBoxes');list.replaceChildren();boxes.replaceChildren();
- hazards.forEach((h,i)=>{const card=el('div','',list);card.style.cssText='background:white;padding:12px;margin:10px 0;border-radius:12px;border:1px solid #cddde4';el('h4',(i+1)+'. '+h.name,card);el('p','ตำแหน่ง: '+h.location,card);el('p','เหตุผล: '+h.reason,card);el('p','วิธีแก้ไข: '+h.advice,card);const label=el('label','',card), check=document.createElement('input');check.type='checkbox';label.append(check,document.createTextNode(' ยืนยันว่าพบจุดเสี่ยงนี้จริง'));check.onchange=()=>{h.confirmed=check.checked;updateCount();};
+ hazards.forEach((h,i)=>{const card=el('div','',list);card.style.cssText='background:white;padding:12px;margin:10px 0;border-radius:12px;border:1px solid #cddde4';el('h4',(i+1)+'. '+h.name,card);el('p','ตำแหน่ง: '+h.location,card);el('p','เหตุผล: '+h.reason,card);el('p','วิธีแก้ไข: '+h.advice,card);
  if(h.box){const [y,x,Y,X]=h.box;const rect=el('div','',boxes);rect.style.cssText=`position:absolute;left:${x/10}%;top:${y/10}%;width:${(X-x)/10}%;height:${(Y-y)/10}%;border:3px solid #dc2626;border-radius:4px;box-sizing:border-box`;const num=el('span',String(i+1),rect);num.style.cssText='background:#b91c1c;color:white;padding:4px;line-height:1.2;position:absolute;top:0;left:0';} });
- if(!hazards.length)el('p','AI ไม่เสนอจุดเสี่ยงจากภาพนี้ ไม่ได้หมายความว่าบริเวณนี้ปลอดภัย',list);updateCount();$('riskReview').hidden=false;}
-function renderCompare(){const root=$('riskCompare');root.replaceChildren();const pair=readPairs()[pairKey()]||{};
- for(const [key,label] of [['before','ก่อนปรับปรุง'],['after','หลังปรับปรุง']]){const d=pair[key];el('h4',label,root);if(!d){el('p','ยังไม่มีข้อมูล',root);continue;}el('p',d.count+' จุดที่ยืนยัน • '+new Date(d.date).toLocaleString('th-TH'),root);if(d.photo){const im=document.createElement('img');im.src=d.photo;im.alt=label;im.style.cssText='max-width:100%;max-height:240px;border-radius:8px';root.append(im);}d.hazards.forEach(h=>el('p',h.name+' — '+h.location,root));}
- if(pair.before&&pair.after){const a=pair.before.count,b=pair.after.count;el('h4','ผลต่างจำนวนจุดเสี่ยง: '+(a-b)+' จุด',root);el('p',a>0?'เปลี่ยนแปลงจากก่อนปรับปรุง: '+((a-b)/a*100).toFixed(1)+'% (ค่าบวกคือจำนวนลดลง)':'ไม่คำนวณร้อยละเมื่อก่อนปรับปรุงเป็น 0',root);el('p','จำนวนจุดที่เปลี่ยนแปลงไม่ใช่หลักฐานว่าความเสี่ยงต่อการล้มของบุคคลลดลง',root);}}
-function savePair(phase){const msg=$('saveRiskStatus');if(!usable||!photoData||!$('reviewConfirmed').checked||!$('spotName').value.trim()){msg.textContent='กรุณาตรวจสอบผล ภาพ และรหัสบริเวณก่อนบันทึก';return;}const pairs=readPairs(),key=pairKey(),pair=pairs[key]||{};if(phase==='after'&&!pair.before){msg.textContent='กรุณาบันทึกก่อนปรับปรุงก่อน';return;}if(pair[phase]&&!confirm('แทนที่ผลที่บันทึกไว้หรือไม่?'))return;if(phase==='before'&&pair.after){if(!confirm('การเปลี่ยนข้อมูลก่อนปรับปรุงจะลบผลหลังเดิม ยืนยันหรือไม่?'))return;delete pair.after;}const confirmed=hazards.filter(h=>h.confirmed);pair[phase]={count:confirmed.length,hazards:confirmed,date:new Date().toISOString(),photo:photoData};pairs[key]=pair;try{localStorage.setItem(storageKey,JSON.stringify(pairs));msg.textContent='บันทึกแล้ว';renderCompare();}catch{msg.textContent='พื้นที่บันทึกไม่เพียงพอ หรือเบราว์เซอร์ไม่อนุญาต';}}
-$('saveBefore').onclick=()=>savePair('before');$('saveAfter').onclick=()=>savePair('after');$('spotName').oninput=()=>{$('reviewConfirmed').checked=false;renderCompare();};$('clearRiskPair').onclick=()=>{if(!confirm('ลบผลและภาพก่อน–หลังของบริเวณนี้หรือไม่?'))return;try{const pairs=readPairs();delete pairs[pairKey()];localStorage.setItem(storageKey,JSON.stringify(pairs));renderCompare();}catch{ $('saveRiskStatus').textContent='ลบข้อมูลไม่สำเร็จ';}};
+ if(!hazards.length)el('p','AI ไม่เสนอจุดเสี่ยงจากภาพนี้ ไม่ได้หมายความว่าบริเวณนี้ปลอดภัย',list);$('riskReview').hidden=false;}
+function renderPhotoPair(root,pair){for(const [k,label] of [['before','ก่อนปรับปรุง'],['after','หลังปรับปรุง']]){const d=pair[k];el('h4',label,root);if(!d){el('p','ยังไม่มีภาพ',root);continue;}el('p',new Date(d.date).toLocaleString('th-TH'),root);if(typeof d.photo==='string'&&d.photo.startsWith('data:image/')){const im=document.createElement('img');im.src=d.photo;im.alt=label;im.style.cssText='max-width:100%;max-height:240px;border-radius:8px';root.append(im);}if(Array.isArray(d.hazards))d.hazards.forEach(h=>el('p',String(h.name||'')+' — '+String(h.location||''),root));}}
+function renderCompare(){const root=$('riskCompare');root.replaceChildren();const c=window.hf28.context().c;if(!c){el('p','ระบุรหัสบ้านก่อน',root);return;}renderPhotoPair(root,readPairs()[pairKey()]||{});}
+function renderLegacy(){const root=$('legacyPhotos');root.replaceChildren();try{const old=JSON.parse(localStorage.getItem(legacyKey)||'{}');for(const [k,pair] of Object.entries(old)){el('h4',k,root);renderPhotoPair(root,pair);}if(!Object.keys(old).length)el('p','ไม่มีภาพจากระบบเก่า',root);}catch{el('p','อ่านภาพเดิมไม่ได้',root);}}
+function saveEvidence(ctx){if(!usable||!photoData||!ctx.c||ctx.c!==window.hf28.context().c||ctx.p!==window.hf28.context().p)return;const pairs=readPairs(),key=pairKey(),pair=pairs[key]||{};if(pair[ctx.p]&&!confirm('แทนที่ภาพประกอบของบริเวณนี้และช่วงที่เลือกหรือไม่? คะแนน 28 ข้อไม่เปลี่ยน'))return;pair[ctx.p]={date:new Date().toISOString(),photo:photoData,hazards};pairs[key]=pair;try{localStorage.setItem(storageKey,JSON.stringify(pairs));$('saveRiskStatus').textContent='บันทึกภาพประกอบแล้ว กรุณาตรวจยืนยันคำตอบ 28 ข้อ';renderCompare();}catch{$('saveRiskStatus').textContent='บันทึกภาพไม่ได้ แต่ยังประเมินและยืนยันคำตอบได้';}}
+$('clearRiskPair').onclick=()=>{if(!window.hf28.context().c||!confirm('ลบเฉพาะภาพก่อน–หลังของรหัสบ้านและบริเวณนี้หรือไม่? คะแนนไม่ถูกลบ'))return;try{const pairs=readPairs();delete pairs[pairKey()];localStorage.setItem(storageKey,JSON.stringify(pairs));renderCompare();}catch{}};
+$('hfHouse').addEventListener('change',renderCompare);$('hfPhase').addEventListener('change',renderCompare);renderLegacy();
 
 const initialRoom = new URLSearchParams(location.search).get('room');
 if (initialRoom && Array.from(room.options).some(option => option.value === initialRoom)) room.value = initialRoom;
@@ -555,7 +515,7 @@ async function analyze() {
     hazards=parsed.hazards;usable=parsed.usable;
     photoData='data:image/jpeg;base64,'+imagePart(img,640,0.65).inlineData.data;
     message.textContent=(usable?'ข้อสังเกตจาก AI: ':'ภาพยังไม่เพียงพอ กรุณาถ่ายใหม่: ')+parsed.limitations+'\n\nผลเบื้องต้น ต้องตรวจสอบสถานที่จริง ไม่แทนบุคลากรสุขภาพ';
-    if(usable){renderReview();window.hf28.apply(hfContext,parsed.checks);}
+    if(usable){renderReview();window.hf28.apply(hfContext,parsed.checks);saveEvidence(hfContext);}
     status.textContent = 'วิเคราะห์ภาพเรียบร้อยแล้ว';
   } catch (error) {
     console.warn('AI assessment failed:', error.code || error.name);
