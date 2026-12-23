@@ -48,7 +48,7 @@ body{margin:0;background:#f4f9ff;color:#213547;font-family:"Prompt",sans-serif;p
 @media(max-width:700px){.video-grid{grid-template-columns:1fr}.header h1{font-size:27px}.play span{width:62px;height:62px;font-size:29px}.modal{padding:10px}.modal-title{font-size:17px}}
 </style>
 <link rel="stylesheet" href="style.css">
-</head>
+<script src="person-context.js"></script></head>
 <body>
 <header class="header">
   <div class="logo">🛡️ FallGuard+</div>
@@ -56,24 +56,10 @@ body{margin:0;background:#f4f9ff;color:#213547;font-family:"Prompt",sans-serif;p
   <p>แตะรูปหรือการ์ดกิจกรรม วิดีโอจะเปิดเล่นตรงกลางหน้าจอทันที</p>
 </header>
 
-<main class="container">
-  <section class="intro" aria-labelledby="carePlanTitle">
-    <h2 id="carePlanTitle">📋 แผนป้องกันการหกล้มรายบุคคล</h2>
-    <p>ดูรายการที่ต้องปรับปรุงจากผลตรวจบ้าน บันทึกกิจกรรม และกำหนดวันติดตามผล</p>
-    <a href="care-plan.html" style="display:block;text-align:center;background:linear-gradient(135deg,#289cf4,#168b9a);color:#fff;padding:16px;border-radius:17px;font-size:20px;font-weight:700;text-decoration:none">เปิดแผนและติดตามผล →</a>
-  </section>
-  <section class="intro" aria-labelledby="motionDetectionTitle">
-    <h2 id="motionDetectionTitle">📱 ทดลองตรวจสัญญาณการล้ม</h2>
-    <p>ดูกราฟความเร่งจากเซนเซอร์มือถือและจำลองการตรวจสัญญาณที่อาจสัมพันธ์กับการล้ม</p>
-    <a href="fall-detection.html" style="display:block;text-align:center;background:linear-gradient(135deg,#289cf4,#168b9a);color:#fff;padding:16px;border-radius:17px;font-size:20px;font-weight:700;text-decoration:none">เปิดระบบตรวจสัญญาณการล้ม →</a>
-    <p style="font-size:14px;color:#526779;margin-bottom:0">ต้นแบบที่ทำงานเมื่อเปิดหน้านี้ ไม่มีการแจ้งเตือนอัตโนมัติ ไม่ใช้แทนอุปกรณ์เฝ้าระวังฉุกเฉิน</p>
-  </section>
-  <section class="intro" aria-labelledby="postureAiTitle">
-    <h2 id="postureAiTitle">📷 ประเมินท่าทางด้วย AI</h2>
-    <p>ถ่ายภาพหรือเลือกรูปเพื่อประเมินลักษณะท่ายืน ท่านั่ง และท่าก้าวเดินของผู้สูงอายุจากภาพนิ่ง</p>
-    <a href="posture.html" style="display:block;text-align:center;background:linear-gradient(135deg,#289cf4,#168b9a);color:#fff;padding:16px;border-radius:17px;font-size:20px;font-weight:700;text-decoration:none">เริ่มประเมินท่าทางด้วย AI →</a>
-    <p style="font-size:14px;color:#526779;margin-bottom:0">เป็นการสังเกตเบื้องต้นจากภาพ ไม่ใช่การวินิจฉัยหรือการทดสอบการทรงตัว</p>
-  </section>
+<main class="container"><div id="fgPerson" style="max-width:780px;margin:12px auto;padding:12px 16px;background:#e7f5f8;border-radius:12px;color:#193443;font-size:15px" role="status"></div>
+  
+  
+  
   <section class="intro">
     <h2>▶️ เลือกกิจกรรมเพื่อฝึกตาม</h2>
     <p>ควรฝึกในบริเวณที่ปลอดภัย ใกล้ราวจับหรือเก้าอี้ที่มั่นคง และควรมีผู้ดูแลอยู่ใกล้สำหรับผู้ที่มีความเสี่ยงสูง</p>
@@ -218,7 +204,13 @@ body{margin:0;background:#f4f9ff;color:#213547;font-family:"Prompt",sans-serif;p
     ⚠️ หากมีอาการเวียนศีรษะ เจ็บหน้าอก หายใจลำบาก ปวดมาก หรือเสียการทรงตัว ให้หยุดกิจกรรมทันที และแจ้งผู้ดูแลหรือบุคลากรสุขภาพ
   </section>
 
-  <section class="references">
+  <section class="intro" aria-labelledby="postureAiTitle">
+    <h2 id="postureAiTitle">📷 ประเมินท่าทางด้วย AI</h2>
+    <p>ถ่ายภาพหรือเลือกรูปเพื่อประเมินลักษณะท่ายืน ท่านั่ง และท่าก้าวเดินของผู้สูงอายุจากภาพนิ่ง</p>
+    <a href="posture.html" style="display:block;text-align:center;background:linear-gradient(135deg,#289cf4,#168b9a);color:#fff;padding:16px;border-radius:17px;font-size:20px;font-weight:700;text-decoration:none">เริ่มประเมินท่าทางด้วย AI →</a>
+    <p style="font-size:14px;color:#526779;margin-bottom:0">เป็นการสังเกตเบื้องต้นจากภาพ ไม่ใช่การวินิจฉัยหรือการทดสอบการทรงตัว</p>
+  </section>
+<section class="references">
 <h2>เอกสารอ้างอิงและที่มาของวิดีโอ (APA 7)</h2>
 <p style="padding-left:1.5em;text-indent:-1.5em;overflow-wrap:anywhere">Prof.Charoen Krabuanrat. (ม.ป.ป.). <i>12 ท่า ออกกำลังกายด้วย “ยาง..ยืดชีวิตพิชิตโรค”</i> [วิดีโอ]. YouTube. <a href="https://www.youtube.com/watch?v=P0FPxYzY_Go" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=P0FPxYzY_Go</a></p>
 <p style="padding-left:1.5em;text-indent:-1.5em;overflow-wrap:anywhere">Thai PBS. (ม.ป.ป.). <i>ท่าฝึกการทรงตัวในผู้สูงอายุ : ข.ขยับ (14 พ.ย. 62)</i> [วิดีโอ]. YouTube. <a href="https://www.youtube.com/watch?v=hJylZ-7L_3A" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=hJylZ-7L_3A</a></p>
@@ -248,7 +240,7 @@ body{margin:0;background:#f4f9ff;color:#213547;font-family:"Prompt",sans-serif;p
 </div>
 
 <script>
-const latestRisk = localStorage.getItem("riskLevel") || "";
+const latestRisk = FG.read("frat")?.riskLevel || FG.current()?.risk || "";
 const riskPlan = document.getElementById("riskPlan");
 const riskBadge = document.getElementById("riskBadge");
 const riskTitle = document.getElementById("riskTitle");
@@ -266,6 +258,10 @@ if(latestRisk === "สูง"){
   riskTitle.textContent = "สามารถเลือกฝึกกิจกรรมได้ครบทุกคลิป";
   riskText.textContent = "เน้นการทรงตัว ความแข็งแรง และการเคลื่อนไหวอย่างสม่ำเสมอ เริ่มจากระดับที่ทำได้และเพิ่มทีละน้อย";
   document.querySelectorAll(".video-card").forEach(card => card.classList.add("recommended"));
+}else if(latestRisk === "ปานกลาง"){
+  riskBadge.textContent = "🟡 ความเสี่ยงปานกลาง";
+  riskTitle.textContent = "เริ่มจากท่าง่ายและมีผู้ดูแลใกล้";
+  riskText.textContent = "เลือกกิจกรรมตามความสามารถ และปรึกษาบุคลากรสุขภาพหากไม่แน่ใจ";
 }else{
   riskBadge.textContent = "⚪ ยังไม่พบผลการประเมินล่าสุด";
   riskTitle.textContent = "กรุณาประเมินก่อนเลือกกิจกรรม";

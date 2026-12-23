@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#178bad">
-<title>ประเมินบ้านแยกตามห้อง | FallGuard+</title>
+<title>ผลและติดตาม | FallGuard+</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
 <style>
 :root{--ink:#193443;--muted:#526d7b;--blue:#178bad;--green:#28a86d;--line:#dbe9ef;--bg:#eff8fb;--soft:#f3f9fb}
@@ -17,37 +17,41 @@ main{max-width:780px;margin:-24px auto 0;padding:0 14px 34px;display:grid;gap:15
 
 .ai-box{border:1px solid #c7e1e7;background:#f2fafb;border-radius:17px;padding:14px;margin:12px 0 16px}.ai-box h3{font-size:17px}.photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.photo-actions button{font-size:14px}.photo-preview{width:100%;max-height:300px;object-fit:contain;background:#dbe8ed;border-radius:12px;margin-top:8px}.ai-evidence{margin:7px 0 0;font-size:13px;line-height:1.6;color:#315968;background:#edf5f8;padding:8px 10px;border-radius:9px;overflow-wrap:anywhere}.review{display:flex;gap:10px;align-items:flex-start;background:#fff6e6;border:1px solid #e6c78c;padding:12px;border-radius:12px;margin-top:12px;font-size:15px}.review input{width:23px;height:23px;flex:none;accent-color:#178bad}.check select[data-state=unknown]{background:#fff7e6;border-color:#e7bf80}.tag[data-kind=unknown]{background:#fff0d8;color:#864c09}@media(max-width:370px){.photo-actions{grid-template-columns:1fr}}
 </style>
-</head>
-<body><header><div><div class="brand">🛡️ FallGuard+</div><h1>ติดตามผลสภาพแวดล้อม</h1><p>ดูผลจากภาพก่อน–หลัง และแบบตรวจสำหรับผู้วิจัย</p></div></header>
-<main><section class="panel"><h2>ผลก่อน–หลังจากภาพ</h2><label for="housePick">รหัสบ้านสาธิต</label><select id="housePick" style="width:100%;padding:12px;font:inherit"></select><div id="photoSummary"></div><a id="editHome" class="button primary" href="environment.html#photoAssessment">📷 ถ่ายภาพประเมิน →</a>
-<details style="margin-top:16px"><summary>สำหรับผู้วิจัย: คะแนน 28 ข้อ</summary><div id="currentSummary" class="muted"></div><a id="researchHome" class="button outline" href="environment.html#hf28">เปิดแบบตรวจ 28 ข้อ →</a></details>
-<a id="openPlan" class="button outline" href="care-plan.html" style="margin-top:12px">📋 เปิดแผนป้องกันการหกล้มรายบุคคล →</a></section>
-<details class="panel"><summary>ประวัติการตรวจบ้านแบบเดิม (อ่านอย่างเดียว)</summary><p>ข้อมูลเก็บไว้ในเครื่อง ไม่รวมในคะแนน 28 ข้อ</p><div id="oldHistory"></div></details>
-<section class="panel bottom"><p>คะแนนแสดงเฉพาะข้อที่ตรวจยืนยันจริง ไม่ใช่คะแนนทำนายการหกล้ม เก็บในเบราว์เซอร์นี้เท่านั้น</p></section>
-<a class="button" href="environment.html#homeGuide">ภาพตัวอย่างและคำแนะนำ</a><a class="button" href="index.html">← กลับหน้าหลัก</a></main>
+<script src="person-context.js"></script><script>FG.requirePerson();</script></head>
+
+<body><header><div><div class="brand">🛡️ FallGuard+</div><h1>ผลและติดตามรายบุคคล</h1><p>ผลการประเมินทั้งหมดของผู้ที่เลือก</p></div></header>
+<main>
+<section class="panel"><div id="fgPerson" role="status"></div></section>
+<section class="panel"><h2>📋 ความเสี่ยงต่อการหกล้ม</h2><div id="fratSummary" role="status">กำลังโหลดประวัติจาก Firebase...</div><div id="fratHistory"></div><a class="button primary" href="assessment.html">ประเมินความเสี่ยง</a></section>
+<section class="panel"><h2>🏠 ผลประเมินบ้านก่อน–หลัง</h2><div id="photoSummary"></div><p class="muted">จำนวนจุดที่ AI สังเกตจากภาพ ไม่ใช่คะแนนทำนายการหกล้ม เปรียบเทียบเมื่อถ่ายบริเวณเดิมและยืนยันความใกล้เคียงของภาพเท่านั้น</p><a class="button primary" href="environment.html#photoAssessment">ถ่ายภาพประเมินบ้าน</a></section>
+<section class="panel"><h2>📷 ผลสังเกตท่าทางล่าสุด (ถ้ามี)</h2><div id="postureSummary" style="white-space:pre-wrap;overflow-wrap:anywhere"></div><a class="button outline" href="exercise.html">ดูวิดีโอออกกำลังกายและประเมินท่าทาง</a></section>
+<section class="panel bottom">ประวัติแบบประเมินบุคคลอยู่ใน Firebase ภายใต้บัญชีสาธิตเดิม ส่วนภาพและผลสังเกตท่าทางเก็บแยกตามรายชื่อในเบราว์เซอร์เครื่องนี้ ไม่ซิงค์ข้ามเครื่อง ข้อมูลเดิมที่ไม่ระบุเจ้าของยังคงอยู่ แต่ไม่นำมารวมในผลรายบุคคล ไม่ใช้ข้อมูลผู้ป่วยจริง</section>
+<a class="button" href="index.html">← กลับหน้าหลัก</a></main>
 <script>
-const labels=[
-'แสงสว่างภายในบ้านไม่เหมาะกับกิจกรรม','พื้นภายในบ้านลื่นหรือไม่เรียบ','มีพื้นต่างระดับในห้อง','สิ่งของหรือสายไฟกีดขวางทางเดินภายในบ้าน','เสื่อ พรม หรือผ้าปูพื้นไม่ยึดติดแน่น','ตู้เก็บของสูงหรือต่ำเกินไป','เปิดไฟจากบริเวณเตียงไม่ได้','นอนบนพื้น','ห้องน้ำอยู่นอกตัวบ้าน','ไม่มีราวจับในห้องน้ำ','ไม่มีเก้าอี้หรือที่นั่งอาบน้ำ','ไม่ได้ใช้โถส้วมแบบนั่งห้อยขา',
-'แสงสว่างโรงจอดรถไม่เหมาะกับกิจกรรม','พื้นโรงจอดรถลื่นหรือไม่เรียบ','มีพื้นต่างระดับในโรงจอดรถ','ตู้เก็บของในโรงจอดรถสูงหรือต่ำเกินไป',
-'แสงสว่างนอกบ้านไม่เหมาะกับกิจกรรม','มีพื้นต่างระดับบริเวณนอกบ้าน','ทางเดินรอบบ้านอยู่ในสภาพไม่เหมาะสม','พื้นผิวบันไดภายนอกลื่น','บันไดภายนอกชันเกินไป','ไม่มีราวจับหรือราวจับภายนอกไม่แข็งแรง','สวมรองเท้าไม่เหมาะสม',
-'พื้นผิวบันไดภายในบ้านลื่น','สิ่งของกีดขวางทางเดินบริเวณบันไดในบ้าน','บันไดในบ้านชันเกินไป','ไม่มีราวจับหรือราวจับบันไดในบ้านไม่แข็งแรง','สัตว์เลี้ยงในบ้านที่อาจทำให้ล้ม'],groups=[['ภายในบ้าน',1,12],['โรงจอดรถ',13,16],['ภายนอกบ้าน',17,23],['บันไดในบ้านและสัตว์เลี้ยง',24,28]],legacyRooms=[
- {id:'bedroom',name:'ห้องนอน',icon:'🛏️',items:['พื้นลื่นหรือพรมที่อาจสะดุด','สิ่งของกีดขวางข้างเตียง','แสงสว่างไม่เพียงพอ','เปิด–ปิดไฟไม่สะดวก','ความสูงของเตียงไม่เหมาะสม']},
- {id:'bathroom',name:'ห้องน้ำ',icon:'🚿',items:['พื้นลื่นหรือเปียก','ไม่มีราวจับบริเวณที่จำเป็น','แสงสว่างไม่เพียงพอ','สิ่งของกีดขวางทางเดิน','สีพื้นและผนังแยกไม่ชัดเจน']},
- {id:'walkway',name:'ห้องนั่งเล่นและทางเดิน',icon:'🛋️',items:['สิ่งของกีดขวางทางเดิน','พื้นลื่นหรือพรมที่อาจสะดุด','แสงสว่างไม่เพียงพอ','เปิด–ปิดไฟไม่สะดวก','อุปกรณ์ช่วยเดินวางไม่พร้อมใช้หรือชำรุด']},
- {id:'kitchen',name:'ห้องครัว',icon:'🍳',items:['พื้นลื่นหรือเปียก','สิ่งของกีดขวางทางเดิน','แสงสว่างไม่เพียงพอ','สีพื้นและเฟอร์นิเจอร์แยกไม่ชัดเจน','มีพื้นต่างระดับที่สังเกตไม่ชัดเจน']},
- {id:'stairs',name:'บันไดและทางเข้าบ้าน',icon:'🚪',items:['ไม่มีราวจับบริเวณบันไดหรือพื้นต่างระดับที่จำเป็น','ขั้นบันไดหรือพื้นต่างระดับไม่มีเครื่องหมายที่ชัดเจน','พื้นลื่นหรือเปียก','สิ่งของกีดขวางทางเดิน','แสงสว่างไม่เพียงพอ']}
-];
-const $=id=>document.getElementById(id), add=(parent,tag,t)=>{const n=document.createElement(tag);n.textContent=t;parent.append(n);return n;};
-let data={},old={},current='DEMO01';try{data=JSON.parse(localStorage.getItem('fallguard-hfhat28-demo-v1')||'{}')||{};old=JSON.parse(localStorage.getItem('fallguard.homeTracking.v1')||'{}')||{};current=localStorage.getItem('fallguard-hfhat28-current-house')||'DEMO01';}catch{}
-const valid=c=>/^[A-Z0-9][A-Z0-9_-]{0,23}$/.test(c);if(!valid(current))current='DEMO01';
-let photos={};try{photos=JSON.parse(localStorage.getItem('fallguard-photo-evidence-v2')||'{}')||{};}catch{}
-const photoRooms={bathroom:'ห้องน้ำ',bedroom:'ห้องนอน',walkway:'ห้องนั่งเล่นและทางเดิน',kitchen:'ห้องครัว',stairs:'บันไดและทางเข้าบ้าน',garage:'โรงจอดรถ',outdoor:'นอกบ้าน',pets:'บริเวณสัตว์เลี้ยง'};
-const picker=$('housePick');for(const c of new Set([current,...Object.keys(data).filter(valid),...Object.keys(photos).map(k=>k.split(':')[0]).filter(valid)])){const o=add(picker,'option',c);o.value=c;}picker.value=current;
-function renderPhotos(code){const r=$('photoSummary');r.replaceChildren();for(const [room,label] of Object.entries(photoRooms)){const p=photos[code+':'+room];if(!p)continue;add(r,'h3',label);for(const [k,t] of [['before','ก่อน'],['after','หลัง']]){const x=p[k];add(r,'p',t+': '+(x?.method==='quick-v1'&&Array.isArray(x.hazards)?'AI สังเกต '+x.hazards.length+' จุด':x?'มีภาพจากรุ่นเดิม':'ยังไม่มีภาพ'));}const link=add(r,'a','ดูภาพและคำแนะนำ →');link.href='environment.html?house='+encodeURIComponent(code)+'&room='+encodeURIComponent(room)+'#photoComparison';}if(!r.children.length)add(r,'p','ยังไม่มีผลจากภาพ');}
-function render(){const code=picker.value;renderPhotos(code);$('researchHome').href='environment.html?house='+encodeURIComponent(code)+'#hf28';const pair=data[code]||{},root=$('currentSummary');root.replaceChildren();const a=pair.before?.answers||{},b=pair.after?.answers||{};const ids=labels.map((_,i)=>i+1),scorable=v=>v==='risk'||v==='safe';
-for(const [p,obj] of [['ก่อนปรับปรุง',a],['หลังปรับปรุง',b]]){const n=ids.filter(i=>scorable(obj[i])).length,r=ids.filter(i=>obj[i]==='risk').length;add(root,'h3',p);add(root,'p',n?r+'/'+n+' คะแนน • ยืนยัน '+n+'/28 ข้อ':'ยังไม่มีคำตอบที่ยืนยัน');}
-const common=ids.filter(i=>scorable(a[i])&&scorable(b[i]));if(common.length){const x=common.filter(i=>a[i]==='risk').length,y=common.filter(i=>b[i]==='risk').length;add(root,'p','เปรียบเทียบข้อเดียวกัน '+common.length+'/28 ข้อ: ก่อน '+x+'/'+common.length+' → หลัง '+y+'/'+common.length+' คะแนน');add(root,'p',x>y?'ลดลง '+(x-y)+' คะแนน':x<y?'เพิ่มขึ้น '+(y-x)+' คะแนน':'คะแนนไม่เปลี่ยนแปลง');}else add(root,'p','ยังไม่มีข้อที่ยืนยันตรงกันทั้งสองช่วง');
-const afterExists=Object.keys(b).length>0,latest=afterExists?b:a;add(root,'h3','รายการที่ยังพบ ('+(afterExists?'หลังปรับปรุง':'ก่อนปรับปรุง')+')');const ul=add(root,'ul','');ids.filter(i=>latest[i]==='risk').forEach(i=>add(ul,'li',i+'. '+labels[i-1]));if(!ul.children.length)add(root,'p','ไม่มีรายการเสี่ยงที่ยืนยันไว้ ไม่ได้หมายความว่าบ้านปลอดภัย');$('editHome').href='environment.html?house='+encodeURIComponent(code)+'#photoAssessment';$('openPlan').href='care-plan.html?house='+encodeURIComponent(code);}
-picker.addEventListener('change',()=>{try{localStorage.setItem('fallguard-hfhat28-current-house',picker.value);}catch{}render();});render();
-const archive=$('oldHistory');for(const r of legacyRooms){const e=old[r.id];if(!e)continue;add(archive,'h3',r.name);for(const [label,s] of [['ก่อน',e.baseline],['ล่าสุด',e.latest]]){if(!s||!Array.isArray(s.answers))continue;add(archive,'p',label+' • '+new Date(s.at).toLocaleString('th-TH'));const ul=add(archive,'ul','');r.items.forEach((item,i)=>add(ul,'li',item+' — '+({risk:'พบ',clear:'ไม่พบ',unknown:'ต้องตรวจสอบ',na:'ไม่เกี่ยวข้อง'}[s.answers[i]]||'ไม่ทราบ')));}}if(!archive.children.length)add(archive,'p','ยังไม่มีประวัติแบบเดิม');
+const person=FG.current();
+const rooms={bathroom:'ห้องน้ำ',bedroom:'ห้องนอน',walkway:'ห้องนั่งเล่นและทางเดิน',kitchen:'ห้องครัว',stairs:'บันไดและทางเข้าบ้าน',garage:'โรงจอดรถ',outdoor:'นอกบ้าน',pets:'บริเวณสัตว์เลี้ยง'};
+function appendText(root,tag,value){const e=document.createElement(tag);e.textContent=value;root.append(e);return e;}
+const photos=FG.read('photo-evidence-v2',{}), root=document.getElementById('photoSummary');
+for(const [room,name] of Object.entries(rooms)){const pair=photos['DEMO01:'+room];if(!pair)continue;
+ const box=document.createElement('div');box.className='note';box.style.margin='10px 0';root.append(box);appendText(box,'h3',name);
+ for(const [phase,title] of [['before','ก่อน'],['after','หลัง']]){const x=pair[phase];appendText(box,'p',title+': '+(x?.method==='quick-v1'&&Array.isArray(x.hazards)?'AI สังเกต '+x.hazards.length+' จุด':'ยังไม่มีภาพ'));if(x?.hazards)for(const h of x.hazards)appendText(box,'p','• '+h.name+' — '+h.advice);}
+ if(pair.before?.method==='quick-v1'&&pair.after?.method==='quick-v1'){const d=pair.before.hazards.length-pair.after.hazards.length;appendText(box,'strong',pair.comparable?'จำนวนข้อสังเกต'+(d>0?'ลดลง '+d+' จุด':d<0?'เพิ่มขึ้น '+(-d)+' จุด':'เท่ากัน'):'ยังไม่ยืนยันว่าภาพเปรียบเทียบกันได้');}
+ const link=appendText(box,'a','ดูภาพและติดตามบริเวณนี้ →');link.href='environment.html?room='+room+'#photoComparison';
+}
+if(!root.children.length)appendText(root,'p','ยังไม่มีผลประเมินบ้านของรายชื่อนี้');
+const posture=FG.read('posture');document.getElementById('postureSummary').textContent=posture?posture.task+' · '+new Date(posture.date).toLocaleString('th-TH')+'\n'+posture.answer:'ยังไม่มีผลสังเกตท่าทาง';
+</script>
+<script type="module">
+import {db,getAnonymousUser} from './firebase.js';
+import {getDoc, getDocs, doc, collection, query, where} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+const summary=document.getElementById('fratSummary'), history=document.getElementById('fratHistory');
+let timer;
+try{
+ const work=(async()=>{const u=await getAnonymousUser();if(!person||u.uid!==person.owner)throw Error('owner mismatch');const ref=await getDoc(doc(db,'elderly',person.id));if(!ref.exists()||ref.data().ownerId!==u.uid)throw Error('unavailable');
+ const snapshot=await getDocs(query(collection(db,'elderly',person.id,'assessments'),where('ownerId','==',u.uid)));return snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(d=>d.ownerId===u.uid&&typeof d.score==='number').sort((a,b)=>(b.assessedAt?.toMillis?.()||0)-(a.assessedAt?.toMillis?.()||0));})();
+ const items=await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),15000);})]);
+ if(items.length){const d=items[0];summary.textContent='ล่าสุด: '+d.score+' คะแนน · ความเสี่ยง'+d.riskLevel+' · '+(d.assessedAtText||'');try{FG.write('frat',{score:d.score,riskLevel:d.riskLevel,date:d.assessedAtText,id:d.id},person);}catch{}
+ const details=document.createElement('details');history.append(details);appendText(details,'summary','ดูประวัติ '+items.length+' ครั้ง');for(const x of items)appendText(details,'p',(x.assessedAtText||'ไม่ระบุวัน')+' — '+x.score+' คะแนน · '+x.riskLevel);
+ }else summary.textContent='ยังไม่มีผลการประเมินที่บันทึกไว้';
+}catch(e){summary.textContent='ยังโหลดผลจาก Firebase ไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ตและเปิดหน้านี้ใหม่';}finally{clearTimeout(timer);}
 </script><script src="speech.js"></script></body></html>

@@ -93,7 +93,7 @@ font-size:15px;
 
 </style>
 <link rel="stylesheet" href="style.css">
-</head>
+<script src="person-context.js"></script></head>
 
 <body>
 
@@ -166,7 +166,7 @@ alert("คัดลอกตำแหน่งแล้ว");
 </script>
 <script>
 const caregiverCall = document.getElementById("caregiverCall");
-const caregiverPhone = localStorage.getItem("currentElderPhone");
+const caregiverPhone = FG.current()?.phone;
 
 if (caregiverPhone) {
     caregiverCall.href = "tel:" + caregiverPhone;

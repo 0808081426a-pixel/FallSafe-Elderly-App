@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ประเมินท่าทางจากภาพนิ่ง | FallGuard+</title>
+  <title>ประเมินท่าทางจากภาพหรือคลิป | FallGuard+</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
@@ -93,10 +93,10 @@
     [hidden]{display:none!important}
   </style>
   <link rel="stylesheet" href="style.css">
-</head>
+<script src="person-context.js"></script><script>FG.requirePerson();</script></head>
 <body data-fallguard-voice="posture">
 <header class="top"><div class="top-inner"><div class="brand">🛡️ FallGuard+</div><h1>ประเมินท่าทางด้วย AI</h1><p>สังเกตท่าทางและลักษณะการเคลื่อนไหว เพื่อให้ความรู้ในการป้องกันการหกล้ม</p></div></header>
-<main class="container">
+<main class="container"><div id="fgPerson" style="max-width:780px;margin:12px auto;padding:12px 16px;background:#e7f5f8;border-radius:12px;color:#193443;font-size:15px" role="status"></div>
 <section class="panel posture-card">
   <h2>เลือกวิธีประเมิน</h2>
   <div class="mode-row"><button type="button" id="photoMode" aria-pressed="true">📷 ภาพนิ่ง</button><button type="button" id="videoMode" aria-pressed="false">🎥 วิดีโอ</button></div>
@@ -218,6 +218,7 @@ button.onclick = async () => {
     const answer = await analyzeParts([prompt,...parts], state => {message.textContent=state;});
     message.textContent = answer + '\n\nหมายเหตุ: เป็นผลสังเกตจากสื่อสาธิตเท่านั้น ไม่ใช้แทนการประเมินโดยบุคลากรสุขภาพ';
     status.textContent = 'วิเคราะห์เรียบร้อยแล้ว';
+    try{FG.write('posture',{date:new Date().toISOString(),task:room.value,answer});}catch{status.textContent+=' แต่บันทึกผลในเครื่องไม่ได้';}
   } catch(err) {
     console.warn('AI assessment failed:', err.code || err.name);
     if (err.pendingRequest) locked = true;

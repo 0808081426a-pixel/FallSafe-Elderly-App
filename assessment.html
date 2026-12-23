@@ -261,7 +261,7 @@ body {
 }
 </style>
 <link rel="stylesheet" href="style.css">
-</head>
+<script src="person-context.js"></script><script>FG.requirePerson();</script></head>
 
 <body>
 
@@ -273,7 +273,7 @@ body {
     <p>Thai Falls Risk Assessment Test (Thai-FRAT)</p>
 </header>
 
-<main class="assessment-container">
+<main class="assessment-container"><div id="fgPerson" style="max-width:780px;margin:12px auto;padding:12px 16px;background:#e7f5f8;border-radius:12px;color:#193443;font-size:15px" role="status"></div>
 
     <section class="intro-card">
         <h2>คำแนะนำก่อนทำแบบประเมิน</h2>
@@ -458,18 +458,14 @@ body {
     </button>
 </a>
 
-<a href="history.html">
+<a href="home-tracking.html">
     <button class="home-button" type="button">
         📊 ดูประวัติการประเมิน
     </button>
 </a>
 
 
-<a href="report.html">
-    <button class="home-button" type="button">
-        📄 ดูรายงานผลการประเมิน
-    </button>
-</a>
+
 
 
 
@@ -477,7 +473,7 @@ body {
     <button class="home-button" type="button">
         👤 กลับไปข้อมูลผู้สูงอายุ
     </button>
-</a>>
+</a>
     </section>
 
     <section class="reference-card">
@@ -498,6 +494,7 @@ import { db, getAnonymousUser } from "./firebase.js";
 
 import {
     doc,
+    getDoc,
     updateDoc,
     collection,
     addDoc,
@@ -548,7 +545,9 @@ function getSelectedScore(groupName) {
     return selected ? Number(selected.value) : null;
 }
 
+let savingAssessment=false;
 window.calculateThaiFRAT = async function() {
+    if(savingAssessment || !FG.current()) return;
     const gender = getSelectedScore("gender");
     const vision = getSelectedScore("vision");
     const balance = getSelectedScore("balance");
@@ -651,58 +650,32 @@ window.calculateThaiFRAT = async function() {
 
     resultCard.style.display = "block";
 
-    const elderId = localStorage.getItem("currentElderId");
-    const elderName = localStorage.getItem("currentElderName") || "ผู้สูงอายุ";
-    const assessedAtText = new Date().toLocaleString("th-TH");
-
-    localStorage.setItem("mfsScore", String(score));
-    localStorage.setItem("thaiFratScore", String(score));
-    localStorage.setItem("riskLevel", level);
-    localStorage.setItem("date", assessedAtText);
-
-    if (elderId) {
-        try {
-            if (!currentUser) currentUser = await getAnonymousUser();
-            const elderRef = doc(db, "elderly", elderId);
-
-            const assessmentRef = await addDoc(
-                collection(db, "elderly", elderId, "assessments"),
-                {
-                    ownerId: currentUser.uid,
-                    score: score,
-                    riskLevel: level,
-                    assessmentType: "Thai-FRAT",
-                    assessedAt: serverTimestamp(),
-                    assessedAtText: assessedAtText
-                }
-            );
-
-            localStorage.setItem("currentAssessmentId", assessmentRef.id);
-
-            await updateDoc(elderRef, {
-                latestScore: score,
-                riskLevel: level,
-                latestAssessmentId: assessmentRef.id,
-                latestAssessmentText: assessedAtText,
-                lastAssessment: serverTimestamp()
-            });
-
-            const savedNotice =
-                document.getElementById("savedNotice");
-
-            if (savedNotice) {
-                savedNotice.innerHTML =
-                    `✅ บันทึกผลของ ${elderName || "ผู้สูงอายุ"} เรียบร้อย`;
-                savedNotice.style.display = "block";
-            }
-        } catch (error) {
-            console.error("บันทึกผลไม่สำเร็จ:", error);
-
-            alert(
-                "คำนวณคะแนนได้ แต่บันทึกข้อมูลออนไลน์ไม่สำเร็จ"
-            );
-        }
-    }
+    const person=FG.current();
+    const assessedAtText=new Date().toLocaleString("th-TH");
+    const savedNotice=document.getElementById("savedNotice");
+    savingAssessment=true;
+    const submit=document.querySelector('[onclick="calculateThaiFRAT()"]');
+    submit.disabled=true;
+    if(savedNotice){savedNotice.style.display="block";savedNotice.textContent="กำลังบันทึกผล...";}
+    let written=false;
+    try {
+        if (!currentUser) currentUser=await getAnonymousUser();
+        if (!person || person.owner!==currentUser.uid) throw Error("owner mismatch");
+        const elderRef=doc(db,"elderly",person.id);
+        const record=await getDoc(elderRef);
+        if(!record.exists()||record.data().ownerId!==currentUser.uid)throw Error("record unavailable");
+        const assessmentRef=await addDoc(collection(db,"elderly",person.id,"assessments"),{
+          ownerId:currentUser.uid,score,riskLevel:level,assessmentType:"Thai-FRAT",
+          assessedAt:serverTimestamp(),assessedAtText
+        });
+        written=true;
+        try{FG.write("frat",{score,riskLevel:level,date:assessedAtText,id:assessmentRef.id},person);}catch{}
+        await updateDoc(elderRef,{latestScore:score,riskLevel:level,latestAssessmentId:assessmentRef.id,latestAssessmentText:assessedAtText,lastAssessment:serverTimestamp()});
+        if(savedNotice) savedNotice.textContent="✅ บันทึกผลของ "+person.name+" เรียบร้อย";
+    } catch(error) {
+        console.error("บันทึกผลไม่สำเร็จ",error?.code||error?.name);
+        if(savedNotice) savedNotice.textContent=written?"บันทึกประวัติแล้ว แต่สรุปล่าสุดยังอัปเดตไม่สำเร็จ ดูผลจากหน้าติดตามได้":"ยังไม่ได้รับการยืนยันการบันทึก กรุณาตรวจสอบอินเทอร์เน็ตและประวัติก่อนทำซ้ำ";
+    } finally { savingAssessment=false;submit.disabled=false; }
 
     resultCard.scrollIntoView({
         behavior: "smooth",

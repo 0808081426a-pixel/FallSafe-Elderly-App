@@ -378,7 +378,7 @@ body{
     .delete-button{grid-column:1/-1}
 }
 </style>
-</head>
+<script src="person-context.js"></script></head>
 
 <body>
 
@@ -394,9 +394,11 @@ body{
     <section class="list-section">
         <h2>📋 เลือกรายชื่อผู้รับบริการ</h2>
 
+        <p id="listStatus" role="status" style="color:#176b9a;font-weight:600"></p>
         <div id="elderlyList">
             <div class="loading-message">กำลังโหลดข้อมูล...</div>
         </div>
+        <button id="reloadElderly" type="button" class="save-button" disabled style="margin-top:12px">↻ โหลดรายชื่ออีกครั้ง</button>
     </section>
 
     <button id="toggleFormButton" class="save-button add-toggle" type="button">
@@ -545,7 +547,7 @@ body{
                  แต่ไม่มีการแสดงหรือเก็บชื่อผู้ดูแลจากผู้ใช้ -->
             <input id="caregiver" type="hidden" value="">
 
-            <button id="saveButton" class="save-button" type="submit">
+            <button id="saveButton" class="save-button" type="submit" disabled>
                 บันทึกข้อมูล
             </button>
 
@@ -634,7 +636,21 @@ document.getElementById('readConsent').addEventListener('click',function(){
  u.onend=u.onerror=()=>{btn.textContent='🔊 ฟังข้อความ';};btn.textContent='⏹ หยุดอ่าน';speechSynthesis.speak(u);
 });
 </script>
-<script type="module" src="elderly.js"></script>
+<script type="module">
+const startupList = document.getElementById("elderlyList");
+const startupSave = document.getElementById("saveButton");
+const startupTimer = setTimeout(() => {
+    startupList.textContent = "กำลังโหลดระบบ Firebase นานกว่าปกติ กรุณาตรวจอินเทอร์เน็ตหรือรีเฟรชหน้า";
+}, 12000);
+import("./elderly.js?v=20261223-unified-flow").then(() => {
+    clearTimeout(startupTimer);
+    startupSave.disabled = false;
+}).catch(error => {
+    clearTimeout(startupTimer);
+    console.error("เริ่มระบบ Firebase ไม่สำเร็จ", error);
+    startupList.textContent = "ไม่สามารถเริ่มระบบ Firebase ได้ กรุณารีเฟรชหน้า (Ctrl + F5) หากยังไม่ได้ให้แจ้งผู้ดูแล";
+});
+</script>
 
-</body>
+<script>if(new URLSearchParams(location.search).has("choose")){const n=document.getElementById("listStatus");if(n)n.textContent="เลือกรายชื่อก่อนเริ่มประเมิน";}</script></body>
 </html>

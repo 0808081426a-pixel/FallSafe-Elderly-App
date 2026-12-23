@@ -77,7 +77,7 @@
     }
   </style>
   <link rel="stylesheet" href="style.css">
-</head>
+<script src="person-context.js"></script><script>FG.requirePerson();</script></head>
 <body>
 <header class="top">
   <div class="top-inner">
@@ -87,7 +87,7 @@
   </div>
 </header>
 
-<main class="container">
+<main class="container"><div id="fgPerson" style="max-width:780px;margin:12px auto;padding:12px 16px;background:#e7f5f8;border-radius:12px;color:#193443;font-size:15px" role="status"></div>
   <section class="panel intro">
     <h2>🏡 ประเมินบ้านด้วย AI</h2>
     <p>เลือกบริเวณ ถ่ายภาพ แล้วดูผลได้ทันที ไม่ต้องตอบแบบสอบถาม</p>
@@ -100,14 +100,13 @@
   <h2>📷 ถ่ายภาพประเมินสิ่งแวดล้อม</h2>
   <p>เลือกรูปภาพบริเวณที่ต้องการประเมิน ระบบจะส่งภาพไปยัง Google Gemini หลังยืนยัน กรุณาใช้ภาพสาธิตที่ไม่มีบุคคลหรือข้อมูลส่วนตัว ห้ามส่งข้อมูลผู้เข้าร่วมวิจัยจริงผ่านบริการ AI ฟรี</p>
 
-<div style="background:#f0fafa;padding:12px;border-radius:14px;margin:12px 0"><h3>เลือกช่วงที่ต้องการประเมิน</h3>  <p id="hfContext" role="status"></p>
-  <label for="hfHouse">รหัสบ้านสาธิต (ใช้รหัสเดียวกันทุกห้องและทั้งสองช่วง)</label>
-  <input id="hfHouse" value="DEMO01" maxlength="24" autocomplete="off" style="display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #b8d4de;border-radius:12px;font:inherit">
+<div style="background:#f0fafa;padding:12px;border-radius:14px;margin:12px 0"><h3>เลือกช่วงที่ต้องการประเมิน</h3>  
+  
   <label for="hfPhase">ช่วงประเมินสำหรับภาพถัดไป</label>
   <select id="hfPhase" style="display:block;width:100%;padding:12px;margin:8px 0;font:inherit;border:1px solid #b8d4de;border-radius:12px">
     <option value="before">ก่อนปรับปรุง</option><option value="after">หลังปรับปรุง</option>
   </select>
-  <p>ใช้รหัสเดิมทั้งก่อนและหลัง ข้อมูลสาธิตเก็บในเบราว์เซอร์นี้</p>
+  <p>บันทึกแยกตามผู้รับการประเมินที่เลือก ข้อมูลภาพสาธิตเก็บในเบราว์เซอร์นี้</p>
 </div>
   <label for="roomType">บริเวณที่ประเมิน</label>
   <select id="roomType">
@@ -154,23 +153,9 @@
   <p id="saveRiskStatus" role="status"></p>
 </div>
 </section>
-<details class="panel" id="photoComparison" open style="padding:16px;margin-top:16px"><summary style="font-weight:700">เปรียบเทียบก่อน–หลัง</summary><p>เลือกบ้านและบริเวณเดิม ถ่ายมุมเดิม แสงใกล้เคียงกัน ผลเป็นจำนวนจุดที่ AI สังเกต ไม่ใช่คะแนนความเสี่ยงต่อการล้ม</p><div id="riskCompare"></div><button type="button" id="clearRiskPair" class="secondary">ลบเฉพาะภาพประกอบบริเวณนี้</button><details><summary>ภาพเปรียบเทียบจากระบบเก่า (อ่านอย่างเดียว)</summary><div id="legacyPhotos"></div></details></details>
+<details class="panel" id="photoComparison" open style="padding:16px;margin-top:16px"><summary style="font-weight:700">เปรียบเทียบก่อน–หลัง</summary><p>เลือกบริเวณเดิม ถ่ายมุมเดิม แสงใกล้เคียงกัน ผลเป็นจำนวนจุดที่ AI สังเกต ไม่ใช่คะแนนความเสี่ยงต่อการล้ม</p><div id="riskCompare"></div><button type="button" id="clearRiskPair" class="secondary">ลบเฉพาะภาพประกอบบริเวณนี้</button></details>
 </section>
-<details class="panel" id="hf28" style="padding:16px;margin-top:16px">
-  <summary style="font-weight:700">สำหรับผู้วิจัย / ผู้ประเมิน: แบบตรวจ 28 ข้อ</summary>
-  <p>แบบสาธิตประยุกต์จาก Lektip et al. (2022) ผู้ประเมินตรวจสถานที่จริงและกรอกเอง โดยใช้รหัสบ้านและช่วงด้านบน ผลภาพไม่ถูกนำมาคิดคะแนนชุดนี้ ข้อที่ไม่ทราบหรือไม่เกี่ยวข้องไม่นับเป็นปลอดภัย</p>
-  <p id="hfStatus" role="status" aria-live="polite"></p>
-  <div id="hfGroups"></div>
-  <button type="button" class="primary" id="hfAccept" style="width:100%;margin-top:12px" hidden>ยืนยันคำตอบที่ AI เสนอหลังตรวจสอบจริง</button>
-  <div class="panel" style="padding:14px;margin-top:18px;background:#f0fafa">
-    <h3>คะแนนก่อน–หลัง</h3>
-    <div id="hfScores" aria-live="polite"></div>
-    <h3>รายการที่ควรปรับปรุง (ช่วงที่เลือก)</h3><div id="hfRiskTasks"></div>
-    <p>เกณฑ์สาธิตของแอป: พบความเสี่ยง 1 คะแนน ไม่พบเมื่อยืนยันแล้ว 0 คะแนน; ไม่ทราบ/ไม่เกี่ยวข้องไม่นำไปรวม คะแนนเต็ม 28 เมื่อยืนยันครบทั้ง 28 ข้อ เปรียบเทียบเฉพาะข้อเดียวกันที่ยืนยันทั้งสองช่วง ไม่ใช่ความน่าจะเป็นที่จะหกล้ม</p>
-  </div>
-  <button type="button" class="secondary" id="hfClear" style="margin-top:12px;width:100%">ล้างคำตอบ 28 ข้อของช่วงที่เลือก</button>
-  <p style="font-size:14px">เก็บเฉพาะข้อมูลสาธิตบนเครื่องนี้ ไม่ส่งคะแนนไป Firebase และยังไม่ผ่านการตรวจสอบคุณภาพสำหรับงานวิจัยจริง</p>
-</details>
+
 
   <details class="panel intro" id="homeGuide">
     <summary style="font-size:20px;font-weight:700;color:#176b95">🏠 ภาพตัวอย่างและคำแนะนำในการปรับบ้าน</summary>
@@ -360,89 +345,7 @@ modal.addEventListener("click",(e)=>{if(e.target===modal)modal.classList.remove(
 <script src="speech.js"></script>
 
 <script>
-(function(){
-'use strict';
-const labels = [
-'แสงสว่างภายในบ้านไม่เหมาะกับกิจกรรม','พื้นภายในบ้านลื่นหรือไม่เรียบ','มีพื้นต่างระดับในห้อง','สิ่งของหรือสายไฟกีดขวางทางเดินภายในบ้าน','เสื่อ พรม หรือผ้าปูพื้นไม่ยึดติดแน่น','ตู้เก็บของสูงหรือต่ำเกินไป','เปิดไฟจากบริเวณเตียงไม่ได้','นอนบนพื้น','ห้องน้ำอยู่นอกตัวบ้าน','ไม่มีราวจับในห้องน้ำ','ไม่มีเก้าอี้หรือที่นั่งอาบน้ำ','ไม่ได้ใช้โถส้วมแบบนั่งห้อยขา',
-'แสงสว่างโรงจอดรถไม่เหมาะกับกิจกรรม','พื้นโรงจอดรถลื่นหรือไม่เรียบ','มีพื้นต่างระดับในโรงจอดรถ','ตู้เก็บของในโรงจอดรถสูงหรือต่ำเกินไป',
-'แสงสว่างนอกบ้านไม่เหมาะกับกิจกรรม','มีพื้นต่างระดับบริเวณนอกบ้าน','ทางเดินรอบบ้านอยู่ในสภาพไม่เหมาะสม','พื้นผิวบันไดภายนอกลื่น','บันไดภายนอกชันเกินไป','ไม่มีราวจับหรือราวจับภายนอกไม่แข็งแรง','สวมรองเท้าไม่เหมาะสม',
-'พื้นผิวบันไดภายในบ้านลื่น','สิ่งของกีดขวางทางเดินบริเวณบันไดในบ้าน','บันไดในบ้านชันเกินไป','ไม่มีราวจับหรือราวจับบันไดในบ้านไม่แข็งแรง','สัตว์เลี้ยงในบ้านที่อาจทำให้ล้ม'];
-const groups=[['ภายในบ้าน',1,12],['โรงจอดรถ',13,16],['ภายนอกบ้าน',17,23],['บันไดในบ้านและสัตว์เลี้ยง',24,28]];
-// Only observable suggestions, not conclusions about habits, lighting adequacy, slipperiness or strength.
-const allowed={bathroom:[2,3,4,5,6,10,11,12],bedroom:[2,3,4,5,6],walkway:[2,3,4,5,6],kitchen:[2,3,4,5,6],stairs:[24,25,26,27],garage:[14,15,16],outdoor:[18,19,20,21,22],pets:[28]};
-const options=[['','ยังไม่ประเมิน / ไม่แน่ใจ'],['risk','พบความเสี่ยง (1)'],['safe','ตรวจแล้วไม่พบ (0)'],['na','ไม่เกี่ยวข้อง / ไม่มีบริเวณนี้']];
-const key='fallguard-hfhat28-demo-v1', $=id=>document.getElementById(id);
-const house=$('hfHouse'), phase=$('hfPhase'), root=$('hfGroups'), status=$('hfStatus');
-let data={}, pending={}, activeGroup=0, storageError=false;
-try{const q=new URLSearchParams(location.search).get('house')||localStorage.getItem('fallguard-hfhat28-current-house');if(q&&/^[A-Z0-9][A-Z0-9_-]{0,23}$/.test(q))house.value=q;}catch{}
-try{const raw=JSON.parse(localStorage.getItem(key)||'{}');if(raw&&typeof raw==='object'&&!Array.isArray(raw))data=raw;}catch{storageError=true;}
-function code(){const s=house.value.trim().toUpperCase();return /^[A-Z0-9][A-Z0-9_-]{0,23}$/.test(s)?s:'';}
-function validValue(v){return ['risk','safe','na'].includes(v);}
-function dataset(c=code(),p=phase.value){return c?data[c]?.[p]?.answers||{}:{};}
-function text(tag,str,parent){const e=document.createElement(tag);e.textContent=str;if(parent)parent.append(e);return e;}
-function saveAnswer(id,value){const c=code();if(!c){status.textContent='กรุณาใช้รหัสบ้านสาธิต A–Z, 0–9, - หรือ _';return false;}
- const old=data[c]||{}, cur=old[phase.value]||{}, answers={...cur.answers};
- if(validValue(value))answers[id]=value;else delete answers[id];
- const next={...data,[c]:{...old,[phase.value]:{answers,date:new Date().toISOString()}}};
- try{localStorage.setItem(key,JSON.stringify(next));data=next;storageError=false;try{localStorage.setItem('fallguard-hfhat28-current-house',c);}catch{}return true;}catch{storageError=true;status.textContent='ไม่สามารถบันทึกลงเบราว์เซอร์ได้ คำตอบใหม่ยังไม่ถูกบันทึก';return false;}}
-function stats(a){const vals=labels.map((_,i)=>a[i+1]);return {risk:vals.filter(v=>v==='risk').length,resolved:vals.filter(v=>v==='risk'||v==='safe').length,na:vals.filter(v=>v==='na').length};}
-function compare(a,b){const common=labels.map((_,i)=>i+1).filter(i=>['risk','safe'].includes(a[i])&&['risk','safe'].includes(b[i]));return {n:common.length,before:common.filter(i=>a[i]==='risk').length,after:common.filter(i=>b[i]==='risk').length};}
-function renderTasks(){const target=$('hfRiskTasks');target.replaceChildren();const a=dataset();const st=stats(a);if(!st.resolved){text('p','ยังไม่มีคำตอบที่ยืนยัน จึงยังสรุปจุดเสี่ยงไม่ได้',target);return;}
- const map=[3,1,8,2,1,null,4,7,5,5,5,5,3,1,8,null,3,8,2,1,8,8,null,1,2,8,8,null];
- const own={6:'จัดของที่ใช้ประจำไว้ในระดับหยิบถึงโดยไม่ต้องปีนหรือก้มมาก',16:'จัดของให้หยิบถึงสะดวกโดยไม่ต้องปีนหรือก้มมาก',23:'ตรวจว่ารองเท้าพอดี มั่นคง และเหมาะกับการเดิน',28:'จัดพื้นที่สัตว์เลี้ยงไม่ให้กีดขวางทางเดิน'};
- labels.forEach((label,i)=>{if(a[i+1]!=='risk')return;const row=text('div','',target);row.style.cssText='border-top:1px solid #dcebf2;padding:10px 0';text('strong',(i+1)+'. '+label,row);if(own[i+1])text('p',own[i+1],row);if(map[i]!==null){const bt=text('button','ดูคำแนะนำและภาพตัวอย่าง',row);bt.type='button';bt.className='secondary';bt.style.fontSize='14px';bt.onclick=()=>{const guide=$('homeGuide'),card=$('guide-'+map[i]);guide.open=true;if(card){card.classList.add('selected');const b=card.querySelector('.guide-toggle');b.setAttribute('aria-expanded','true');b.textContent='ซ่อนคำแนะนำ';card.scrollIntoView({behavior:'smooth',block:'center'});}};}});
- if(!st.risk)text('p','ไม่พบจุดเสี่ยงในข้อที่ตรวจยืนยัน '+st.resolved+' ข้อเท่านั้น ไม่ได้ยืนยันว่าบ้านปลอดภัยทั้งหมด',target);
- if(st.resolved+st.na<28)text('p','ยังต้องตรวจเพิ่มเติม '+(28-st.resolved-st.na)+' ข้อ',target);
-}
-function renderScores(){renderTasks();const wrap=$('hfScores');wrap.replaceChildren();const c=code();if(!c){text('p','กรุณาระบุรหัสบ้านสาธิตที่ถูกต้อง',wrap);return;}
- const a=dataset(c,'before'),b=dataset(c,'after'),s1=stats(a),s2=stats(b);
- const chart=text('div','',wrap);chart.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px';
- for(const [label,s,p] of [['ก่อนปรับปรุง',s1,'before'],['หลังปรับปรุง',s2,'after']]){const card=text('div','',chart);card.style.cssText='background:white;border-radius:12px;padding:12px;overflow-wrap:anywhere';
- text('strong',label,card);const score=text('div',s.resolved?s.risk+' / '+s.resolved:'—',card);score.style.cssText='font-weight:700;font-size:24px;color:#176b95';text('small','ยืนยัน '+s.resolved+'/28 ข้อ • ไม่เกี่ยวข้อง '+s.na+' • ยังไม่ยืนยัน '+(28-s.resolved-s.na),card);
- if(data[c]?.[p]?.date)text('p',new Date(data[c][p].date).toLocaleString('th-TH'),card);}
- const q=compare(a,b);if(!q.n){text('p','ยังไม่มีข้อที่ยืนยันตรงกันทั้งสองช่วง จึงยังเปรียบเทียบไม่ได้',wrap);return;}
- text('h4','เปรียบเทียบข้อเดียวกัน '+q.n+'/28 ข้อ',wrap);
- text('p','ก่อน '+q.before+'/'+q.n+' คะแนน → หลัง '+q.after+'/'+q.n+' คะแนน',wrap);
- const diff=q.before-q.after;text('strong',diff>0?'ลดลง '+diff+' คะแนน':diff<0?'เพิ่มขึ้น '+(-diff)+' คะแนน':'คะแนนไม่เปลี่ยนแปลง',wrap);
- text('p',q.before>0?'การเปลี่ยนแปลงจำนวนข้อเสี่ยง: '+(Math.abs(diff)/q.before*100).toFixed(1)+'% '+(diff>0?'ลดลง':diff<0?'เพิ่มขึ้น':'ไม่เปลี่ยนแปลง'):'ไม่คำนวณร้อยละเมื่อคะแนนก่อนเป็น 0',wrap);
- if(q.n!==28)text('p','ผลเปรียบเทียบเฉพาะรายการที่ตรวจยืนยันตรงกันทั้งสองช่วง ยังไม่ใช่คะแนนครบ 28 ข้อ',wrap);
-}
-function render(){root.replaceChildren();const a=dataset();$('hfContext').textContent='รหัส '+(code()||'—')+' • '+(phase.value==='before'?'ก่อนปรับปรุง':'หลังปรับปรุง');
- groups.forEach(([name,start,end],gi)=>{const d=text('details','',root);d.open=gi===activeGroup;d.style.cssText='border:1px solid #dcebf2;border-radius:14px;margin:10px 0;padding:12px;background:#fff';const ids=Array.from({length:end-start+1},(_,j)=>start+j);const done=ids.filter(i=>validValue(a[i])).length;
- const sum=text('summary',name+' • '+done+'/'+ids.length+' ข้อที่ตรวจแล้ว',d);sum.style.cssText='font-weight:700;cursor:pointer;padding:6px;color:#176b95';d.addEventListener('toggle',()=>{if(d.open)activeGroup=gi;});
- for(const id of ids){const row=text('div','',d);row.style.cssText='padding:12px 0;border-top:1px solid #e8eff2';const lab=text('label',id+'. '+labels[id-1],row);lab.htmlFor='hfItem'+id;lab.style.fontWeight='600';const s=text('select','',row);s.id='hfItem'+id;s.style.cssText='display:block;width:100%;padding:10px;margin:7px 0;font:inherit;border:1px solid #b8d4de;border-radius:10px';
- for(const [v,t] of options){const o=text('option',t,s);o.value=v;}s.value=pending[id]?.value||a[id]||'';
- if(pending[id]){text('p','AI เสนอ (ยังไม่นับคะแนน): '+pending[id].evidence,row).style.color='#8b5700';const bt=text('button','ยืนยันข้อนี้หลังตรวจจริง',row);bt.type='button';bt.className='secondary';bt.onclick=()=>{if(saveAnswer(id,s.value)){delete pending[id];status.textContent='บันทึกคำตอบแล้ว';render();}};}
- else if(validValue(a[id]))text('small','ยืนยันแล้ว',row);
- s.addEventListener('change',()=>{if(saveAnswer(id,s.value)){delete pending[id];status.textContent='บันทึกคำตอบแล้ว';}render();});
- }});
- $('hfAccept').hidden=!Object.keys(pending).length;renderScores();
- if(storageError&&!status.textContent)status.textContent='เบราว์เซอร์ไม่สามารถอ่านหรือเก็บข้อมูลได้';
-}
-function contextChanged(){pending={};status.textContent='';if(code())try{localStorage.setItem('fallguard-hfhat28-current-house',code());}catch{}render();}
-house.addEventListener('change',contextChanged);phase.addEventListener('change',contextChanged);
-$('hfAccept').onclick=()=>{if(!confirm('คุณตรวจสถานที่จริงและยืนยันคำตอบที่ AI เสนอทั้งหมดแล้วหรือไม่? การเห็นเพียงส่วนเดียวไม่เพียงพอที่จะยืนยันว่าไม่มีความเสี่ยงทั้งบริเวณ'))return;
- for(const [id,v] of Object.entries(pending)){if(saveAnswer(id,v.value))delete pending[id];else break;}if(!storageError)status.textContent='บันทึกคำตอบที่ยืนยันแล้ว';render();};
-$('hfClear').onclick=()=>{const c=code();if(!c||!confirm('ล้างเฉพาะคำตอบ 28 ข้อของรหัสบ้านและช่วงที่เลือกหรือไม่?'))return;const old=data[c]||{};const next={...data,[c]:{...old,[phase.value]:{answers:{},date:new Date().toISOString()}}};try{localStorage.setItem(key,JSON.stringify(next));data=next;pending={};storageError=false;status.textContent='ล้างแล้ว';}catch{status.textContent='ล้างไม่สำเร็จ';}render();};
-window.hf28={
- context(){return {c:code(),p:phase.value};},
- capture(room){const c=code();pending={};render();return {c,p:phase.value,room,ids:allowed[room]||[]};},
- lock(v){house.disabled=phase.disabled=v;},
- prompt(ctx){return ' ใช้รายการสิ่งแวดล้อมอ้างอิง 28 ข้อเป็นแนวทางสังเกต เฉพาะบริเวณนี้: '+ctx.ids.map(i=>labels[i-1]).join('; ')+' ไม่ต้องตอบแบบสอบถามหรือให้คะแนน ไม่ต้องฝืนรายงานถ้าไม่เห็นจริง';},
- apply(ctx,raw){if(!ctx.c||ctx.c!==code()||ctx.p!==phase.value){status.textContent='รหัสบ้านหรือช่วงไม่ตรงกัน กรุณาเลือกใหม่';return;}
- if(!Array.isArray(raw)){status.textContent='AI ไม่ได้ส่งคำตอบตามรายการที่อ่านได้ กรุณาประเมินเอง';return;}
- const seen=new Set();pending={};const a=dataset();
- for(const x of raw.slice(0,5)){if(!x||!Number.isInteger(x.id)||!ctx.ids.includes(x.id)||seen.has(x.id)||!['risk','safe'].includes(x.value)||typeof x.evidence!=='string'||!x.evidence.trim())continue;seen.add(x.id);
- // Never overwrite a previously confirmed answer without human action.
- if(validValue(a[x.id]))continue;pending[x.id]={value:x.value,evidence:x.evidence.slice(0,160)};}
- const first=Object.keys(pending)[0];if(first)activeGroup=groups.findIndex(g=>Number(first)>=g[1]&&Number(first)<=g[2]);
- status.textContent=first?'AI กรอกข้อเสนอแล้ว '+Object.keys(pending).length+' ข้อ กรุณาตรวจจริงและยืนยันก่อนนับคะแนน':'ไม่มีข้อเสนอใหม่จากภาพนี้ หรือข้อดังกล่าวยืนยันไว้แล้ว กรุณาประเมินข้อที่เหลือเอง';render();},
- clear(){pending={};render();}
-};
-render();
-const openResearch=()=>{if(location.hash==="#hf28")$("hf28").open=true;};openResearch();window.addEventListener("hashchange",openResearch);
-})();
-
+window.hf28={context(){return {c:"DEMO01",p:document.getElementById("hfPhase").value};},capture(room){return {...this.context(),room};},lock(v){document.getElementById("hfPhase").disabled=v;},prompt(){return "";},clear(){}};
 </script>
 <script type="module">
 import {analyzeParts, imagePart, friendlyError} from './ai-assessment.js';
@@ -458,8 +361,8 @@ const gallery = document.getElementById('galleryPhoto');
 let url, busy = false, selectedFile, locked = false;
 const $ = id => document.getElementById(id);
 let hazards = [], photoData = '', usable = false;
-const storageKey = 'fallguard-photo-evidence-v2';
-const legacyKey='fallguard-photo-pairs-v1';
+const storageKey = FG.key('photo-evidence-v2');
+
 const pairKey = () => window.hf28.context().c + ':' + room.value;
 function readPairs(){try{return JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{return {}}}
 function el(tag,text,parent){const node=document.createElement(tag);node.textContent=text;if(parent)parent.append(node);return node;}
@@ -492,11 +395,10 @@ let quickUtterance=null;
 function stopQuickSpeech(){if(quickUtterance&&'speechSynthesis' in window)window.speechSynthesis.cancel();quickUtterance=null;const bt=$('quickSpeak');if(bt)bt.textContent='🔊 ฟังสรุปผลนี้';}
 $('quickSpeak').onclick=()=>{if(quickUtterance){stopQuickSpeech();return;}if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){$('quickSpeechStatus').textContent='อุปกรณ์นี้ไม่รองรับการอ่านเสียง';return;}const summary=(hazards.length?'เอไอสังเกตพบ '+hazards.length+' จุดที่ควรตรวจสอบ. '+hazards.map(h=>h.name+'. '+h.advice).join('. '):'เอไอไม่เสนอจุดเสี่ยงจากภาพนี้ แต่ไม่ได้หมายความว่าบ้านปลอดภัย')+'. '+pairSummary(readPairs()[pairKey()]||{})+'. ผลจากภาพเท่านั้น กรุณาตรวจสถานที่จริง';window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(summary);u.lang='th-TH';u.rate=0.85;const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('th'));if(voice)u.voice=voice;quickUtterance=u;const done=()=>{if(quickUtterance===u){quickUtterance=null;$('quickSpeak').textContent='🔊 ฟังสรุปผลนี้';}};u.onend=done;u.onerror=()=>{done();$('quickSpeechStatus').textContent='อ่านเสียงไม่ได้ กรุณาลองอีกครั้ง';};$('quickSpeak').textContent='⏹ หยุดอ่าน';$('quickSpeechStatus').textContent='';window.speechSynthesis.speak(u);};
 window.addEventListener('pagehide',stopQuickSpeech);
-function renderLegacy(){const root=$('legacyPhotos');root.replaceChildren();try{const old=JSON.parse(localStorage.getItem(legacyKey)||'{}');for(const [k,pair] of Object.entries(old)){el('h4',k,root);renderPhotoPair(root,pair);}if(!Object.keys(old).length)el('p','ไม่มีภาพจากระบบเก่า',root);}catch{el('p','อ่านภาพเดิมไม่ได้',root);}}
-function saveEvidence(ctx){if(!usable||!photoData||!ctx.c||ctx.c!==window.hf28.context().c||ctx.p!==window.hf28.context().p)return;const pairs=readPairs(),key=pairKey(),pair=pairs[key]||{};if(pair[ctx.p]&&!confirm('แทนที่ภาพประกอบของบริเวณนี้และช่วงที่เลือกหรือไม่? คะแนน 28 ข้อไม่เปลี่ยน'))return;pair[ctx.p]={date:new Date().toISOString(),photo:photoData,hazards,method:'quick-v1'};pair.comparable=false;pairs[key]=pair;try{localStorage.setItem(storageKey,JSON.stringify(pairs));$('saveRiskStatus').textContent='บันทึกผลจากภาพแล้ว ดูก่อน–หลังด้านล่าง';renderCompare();}catch{$('saveRiskStatus').textContent='บันทึกภาพไม่ได้ แต่ยังดูผลครั้งนี้ได้';}}
-$('clearRiskPair').onclick=()=>{if(!window.hf28.context().c||!confirm('ลบเฉพาะภาพก่อน–หลังของรหัสบ้านและบริเวณนี้หรือไม่? คะแนนไม่ถูกลบ'))return;try{const pairs=readPairs();delete pairs[pairKey()];localStorage.setItem(storageKey,JSON.stringify(pairs));renderCompare();}catch{}};
+function saveEvidence(ctx){if(!usable||!photoData||!ctx.c||ctx.c!==window.hf28.context().c||ctx.p!==window.hf28.context().p)return;const pairs=readPairs(),key=pairKey(),pair=pairs[key]||{};if(pair[ctx.p]&&!confirm('แทนที่ภาพประกอบของบริเวณนี้และช่วงที่เลือกหรือไม่? ผลเดิมในช่วงนี้จะถูกแทนที่'))return;pair[ctx.p]={date:new Date().toISOString(),photo:photoData,hazards,method:'quick-v1'};pair.comparable=false;pairs[key]=pair;try{localStorage.setItem(storageKey,JSON.stringify(pairs));$('saveRiskStatus').textContent='บันทึกผลจากภาพแล้ว ดูก่อน–หลังด้านล่าง';renderCompare();}catch{$('saveRiskStatus').textContent='บันทึกภาพไม่ได้ แต่ยังดูผลครั้งนี้ได้';}}
+$('clearRiskPair').onclick=()=>{if(!window.hf28.context().c||!confirm('ลบเฉพาะภาพก่อน–หลังของผู้รับการประเมินและบริเวณนี้หรือไม่? คะแนนไม่ถูกลบ'))return;try{const pairs=readPairs();delete pairs[pairKey()];localStorage.setItem(storageKey,JSON.stringify(pairs));renderCompare();}catch{}};
 function resetPhotoContext(){clearReview();input.value=gallery.value='';selectedFile=null;if(url)URL.revokeObjectURL(url);url=null;preview.style.display='none';preview.removeAttribute('src');result.style.display='none';status.textContent='กรุณาเลือกภาพสำหรับช่วงนี้';renderCompare();}
-$('hfHouse').addEventListener('change',resetPhotoContext);$('hfPhase').addEventListener('change',resetPhotoContext);renderLegacy();
+$('hfPhase').addEventListener('change',resetPhotoContext);
 
 const initialRoom = new URLSearchParams(location.search).get('room');
 if (initialRoom && Array.from(room.options).some(option => option.value === initialRoom)) room.value = initialRoom;

@@ -127,7 +127,7 @@
     }
 }
 </style>
-</head>
+<script src="person-context.js"></script></head>
 <body>
 <header class="hero">
   <div class="brand"><div class="shield">🛡️</div><span>FallGuard+</span></div>
@@ -157,14 +157,11 @@
 
   <div class="section-title"><b>▦</b><div><h2>เมนูหลัก</h2><p>เลือกเมนูที่ต้องการใช้งาน</p></div></div>
 
-  <section class="grid">
-    <a class="card blue" href="elderly.html"><div class="icon">👤</div><h3>ข้อมูลผู้สูงอายุ</h3><p>เพิ่มรายชื่อ เลือกผู้รับการประเมิน และดูประวัติ</p><div class="arrow">›</div></a>
+  <div id="fgPerson" style="max-width:780px;margin:12px auto;padding:12px 16px;background:#e7f5f8;border-radius:12px;color:#193443;font-size:15px" role="status"></div><section class="grid">
     <a class="card green" href="assessment.html"><div class="icon">📋</div><h3>ประเมินความเสี่ยง</h3><p>ประเมินความเสี่ยงต่อการพลัดตกหกล้ม</p><div class="arrow">›</div></a>
-    <a class="card orange" href="dashboard.html"><div class="icon">📊</div><h3>ผลการประเมิน</h3><p>ดูคะแนน ระดับความเสี่ยง และคำแนะนำ</p><div class="arrow">›</div></a>
+    <a class="card orange" href="home-tracking.html"><div class="icon">📊</div><h3>ผลและติดตาม</h3><p>ดูผลรายบุคคลและเปรียบเทียบก่อน–หลัง</p><div class="arrow">›</div></a>
     <a class="card purple" href="exercise.html"><div class="icon">▶️</div><h3>กิจกรรมออกกำลังกาย</h3><p>แตะการ์ดเพื่อเลือกและเปิดวิดีโอฝึกตาม</p><div class="arrow">›</div></a>
-    <a class="card pink" href="knowledge.html"><div class="icon">📖</div><h3>ความรู้การป้องกัน</h3><p>ดูแนวทางจัดบ้านและป้องกันการหกล้ม</p><div class="arrow">›</div></a>
     <a class="card teal" href="environment.html"><div class="icon">🏠</div><h3>ประเมินสภาพแวดล้อม</h3><p>ตรวจจุดเสี่ยงภายในบ้านเพื่อป้องกันการพลัดตกหกล้ม</p><div class="arrow">›</div></a>
-    <a class="card teal" href="feedback.html"><div class="icon">😊</div><h3>แสดงความคิดเห็น</h3><p>ประเมินความพึงพอใจเพื่อช่วยพัฒนาแอป</p><div class="arrow">›</div></a>
     <a class="card red" href="sos.html">
     <div class="icon">🆘</div>
     <h3>ขอความช่วยเหลือ</h3>
@@ -174,7 +171,7 @@
 
   </section>
 
- <div class="footer-text">
+ <div class="footer-text"><p><a href="knowledge.html">ความรู้การป้องกัน</a> · <a href="feedback.html">แสดงความคิดเห็น</a></p>
     🛡️ <strong>ดูแลผู้สูงอายุ ห่างไกลการหกล้ม ด้วย FallGuard+ 💙</strong><br>
 
     <small>
@@ -188,7 +185,7 @@
   <a href="index.html"><span>🏠</span>หน้าแรก</a>
   <a href="elderly.html"><span>👤</span>ผู้สูงอายุ</a>
   <a href="assessment.html"><span>📋</span>ประเมิน</a>
-  <a href="feedback.html"><span>•••</span>เพิ่มเติม</a>
+  <a href="home-tracking.html"><span>📊</span>ผลและติดตาม</a>
 </nav>
 
 <div class="guide-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
