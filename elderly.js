@@ -5,6 +5,7 @@ import {
     addDoc,
     getDocs,
     deleteDoc,
+    updateDoc,
     doc,
     serverTimestamp,
     query,
@@ -26,6 +27,12 @@ async function ensureUser() {
 
 elderlyForm.addEventListener("submit", async function (event) {
     event.preventDefault();
+    const consentStore = document.getElementById("consentStore").checked;
+    const disclosure = document.querySelector('input[name="consentDisclosure"]:checked')?.value;
+    if (!consentStore || !["yes","no"].includes(disclosure)) {
+        showMessage("กรุณาอ่านและเลือกความยินยอมก่อนบันทึก", "error");
+        return;
+    }
 
     const name = document.getElementById("name").value.trim();
     const age = Number(document.getElementById("age").value);
@@ -53,6 +60,13 @@ const caregiverRelation = document.getElementById("caregiverRelation").value;
         const user = await ensureUser();
         await addDoc(collection(db, "elderly"), {
             ownerId: user.uid,
+            privacyConsent: {
+                version: "demo-2026-12-23-v1",
+                scope: "demo-data-storage-and-optional-nonidentifying-summary",
+                collectionAccepted: true,
+                disclosureAllowed: disclosure === "yes",
+                recordedAt: serverTimestamp()
+            },
             name,
             age,
             gender,
@@ -128,6 +142,8 @@ async function loadElderly() {
                     <p><strong>โรคประจำตัว:</strong> ${escapeHTML(person.disease || "ไม่มีข้อมูล")}</p>
                     <p><strong>ผู้ดูแล:</strong> ${escapeHTML(person.caregiver || "ไม่มีข้อมูล")}</p>
                 </div>
+                <p style="font-size:14px">ยินยอมเปิดเผยผลสรุป: ${person.privacyConsent?.disclosureAllowed === true ? 'ยินยอม' : person.privacyConsent?.disclosureAllowed === false ? 'ไม่ยินยอม/ถอนแล้ว' : 'ยังไม่มีบันทึก'}</p>
+                ${person.privacyConsent?.disclosureAllowed === true ? '<button type="button" class="withdraw-disclosure" data-id="'+escapeHTML(personId)+'" style="padding:8px;margin:8px 0;border-radius:8px;border:1px solid #b6d8df;background:white">ถอนความยินยอมเปิดเผยผลสรุป</button>' : ''}
                 <div class="risk-badge ${riskDisplay.className}">
                     ${riskDisplay.icon} ${riskDisplay.text}
                 </div>
@@ -180,6 +196,23 @@ function selectElder(button) {
 }
 
 function addCardEvents() {
+    document.querySelectorAll(".withdraw-disclosure").forEach(button => {
+        button.addEventListener("click", async function () {
+            if (!confirm("ถอนความยินยอมเปิดเผยผลสรุปของรายการนี้หรือไม่? ไม่กระทบผลที่เปิดเผยไปโดยชอบก่อนหน้า")) return;
+            button.disabled = true;
+            try {
+                await ensureUser();
+                await updateDoc(doc(db, "elderly", button.dataset.id), {
+                   "privacyConsent.disclosureAllowed": false,
+                   "privacyConsent.withdrawnAt": serverTimestamp()
+                });
+                await loadElderly();
+            } catch (error) {
+                button.disabled = false;
+                alert("ถอนความยินยอมไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อและลองใหม่");
+            }
+        });
+    });
     document.querySelectorAll(".assess-button").forEach(button => {
         button.addEventListener("click", function () {
             selectElder(button);

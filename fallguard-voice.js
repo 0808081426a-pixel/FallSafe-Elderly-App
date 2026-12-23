@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const page = document.body.dataset.fallguardVoice;
-  if (!['posture','coach','home','fall'].includes(page) || document.getElementById('fgVoiceButton')) return;
+  if (!['posture','coach','home','fall','plan'].includes(page) || document.getElementById('fgVoiceButton')) return;
   const id = name => document.getElementById(name);
   const val = name => id(name)?.textContent?.trim() || '';
   const visible = el => Boolean(el && !el.hidden && getComputedStyle(el).display !== 'none');
@@ -100,7 +100,18 @@
       mode==='ข้อมูลจำลอง'?'เลือกเดินปกติ นั่งลงเร็ว หรือจำลองสัญญาณการล้ม เพื่อดูการสาธิต':'กดเริ่มอ่านเซนเซอร์และอนุญาตบนมือถือ ทดสอบเพียงขยับมือถือเบา ๆ ขณะนั่งอย่างปลอดภัย',
       'ห้ามทดสอบด้วยการล้มจริง ต้องเปิดหน้านี้ไว้ ไม่มีการแจ้งเตือนหรือโทรอัตโนมัติ']);
   }
-  const getText=()=>readable(({posture:postureText,coach:coachText,home:homeText,fall:fallText})[page]());
+  function planText(){
+    const taskRows=Array.from(id('taskList')?.querySelectorAll('.roomgroup')||[]);
+    const tasks=taskRows.flatMap(group=>[group.querySelector('h3')?.textContent||'',...Array.from(group.querySelectorAll('.task')).map(row=>combine([row.querySelector('label')?.textContent,row.querySelector('.detail')?.textContent,row.querySelector('.state')?.textContent]))]);
+    return combine(['แผนป้องกันการหกล้มรายบุคคล',val('riskBadge'),val('riskNote'),
+      'บริเวณที่บันทึกผล '+val('roomCount').replace('/',' จาก '),val('progressNote'),
+      visible(id('missingRooms'))?val('missingRooms'):'',
+      tasks.length?'รายการที่ต้องจัดการ':'',...tasks,
+      !tasks.length?val('taskList'):'',val('taskHint'),
+      val('activityStatus'),val('activitySummary'),val('followSummary'),
+      'กดไปตรวจบ้านหรือประเมินซ้ำ เพื่อบันทึกผลล่าสุด แผนนี้ไม่ใช่คะแนนความเสี่ยงหรือแผนการรักษา']);
+  }
+  const getText=()=>readable(({posture:postureText,coach:coachText,home:homeText,fall:fallText,plan:planText})[page]());
   function splitText(text){
     const parts=[];
     const seg=typeof Intl.Segmenter==='function'?new Intl.Segmenter('th',{granularity:'word'}):null;
@@ -153,7 +164,7 @@
   // Stop stale narration when the user changes media, room, mode, answers,
   // resets results, or requests another analysis. Continuous sensor values do
   // not restart the voice; the text is a snapshot taken on button press.
-  const stopOnClick=new Set(['photoMode','videoMode','analyzePhotoBtn','start','stop','reset','takePhoto','choosePhoto','analyzePhoto','save','resetRoom','liveMode','demoMode','stopDemo','okay','help','closeAlert','clearHistory']);
+  const stopOnClick=new Set(['photoMode','videoMode','analyzePhotoBtn','start','stop','reset','takePhoto','choosePhoto','analyzePhoto','save','resetRoom','liveMode','demoMode','stopDemo','okay','help','closeAlert','clearHistory','logToday','undoToday','resetPlan']);
   document.addEventListener('click',event=>{
     if(!playing)return;
     const target=event.target.closest?.('button');

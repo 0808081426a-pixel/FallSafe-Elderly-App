@@ -412,13 +412,26 @@ body{
         </p>
 
         <form id="elderlyForm">
+  <fieldset style="border:1px solid #b6d8df;border-radius:16px;padding:16px;margin:0 0 18px;background:#f0fafa">
+    <legend style="font-weight:700;color:#176b9a">🔒 การคุ้มครองข้อมูลส่วนบุคคล (PDPA)</legend>
+    <div id="consentText"><p><strong>ฉบับสาธิตเท่านั้น</strong> กรุณาไม่กรอกข้อมูลผู้ป่วยจริง ชื่อจริง เบอร์โทรจริง หรือข้อมูลสุขภาพจริง</p>
+    <p>ข้อมูลสมมติและผลประเมินจะใช้เพื่อทดสอบระบบและติดตามผล โดยข้อมูลแบบฟอร์มจะบันทึกใน Firebase และบางส่วนเก็บในเบราว์เซอร์</p>
+    <p>หากยินยอมเปิดเผยผลสรุป ผู้จัดทำอาจใช้เฉพาะผลสรุปที่ไม่สามารถระบุบุคคลได้ เพื่อประเมินและนำเสนอการพัฒนาแก่ทีมโครงการและอาจารย์ผู้ดูแล ไม่เผยแพร่ชื่อ เบอร์โทร ประวัติโรค หรือภาพที่ระบุตัวบุคคล</p>
+    <p>การยินยอมเปิดเผยเป็นทางเลือก ปฏิเสธได้โดยไม่กระทบการใช้ข้อมูลสาธิต และสามารถถอนความยินยอมได้ในรายการผู้รับบริการ</p></div>
+    <p><a href="privacy.html" target="_blank" rel="noopener">อ่านรายละเอียดและสิทธิของเจ้าของข้อมูล</a></p>
+    <button type="button" id="readConsent" style="padding:10px;border:1px solid #a7c8d1;border-radius:10px;background:white;color:#176b9a;font:inherit">🔊 ฟังข้อความ</button><p id="consentVoiceStatus" role="status"></p>
+    <label style="display:flex;align-items:flex-start;gap:8px;margin:12px 0"><input style="width:auto;flex:none" type="checkbox" required id="consentStore"> ข้าพเจ้าอ่านหรือรับฟังและยินยอมให้เก็บและใช้ข้อมูลสมมติตามวัตถุประสงค์ที่แจ้ง</label>
+    <p><strong>อนุญาตให้เปิดเผยผลสรุปที่ไม่ระบุตัวบุคคลหรือไม่?</strong></p>
+    <label style="display:flex;gap:8px;margin:10px 0"><input style="width:auto" type="radio" name="consentDisclosure" value="yes" required> ยินยอม</label>
+    <label style="display:flex;gap:8px;margin:10px 0"><input style="width:auto" type="radio" name="consentDisclosure" value="no" required> ไม่ยินยอม</label>
+  </fieldset>
 
             <div class="form-group">
-                <label for="name">ชื่อผู้รับบริการ (นามสมมติ)</label>
+                <label for="name">รหัสผู้รับบริการ (ข้อมูลสมมติ)</label>
                 <input
                     id="name"
                     type="text"
-                    placeholder="กรอกชื่อเล่นหรือนามสมมติ"
+                    placeholder="เช่น TEST001 (ข้อมูลสมมติ)"
                     autocomplete="off"
                     required
                 >
@@ -451,7 +464,7 @@ body{
     <input
         type="tel"
         id="emergencyPhone"
-        placeholder="เช่น 0812345678"
+        placeholder="เว้นว่างสำหรับการสาธิต"
         maxlength="10"
         inputmode="numeric"
     >
@@ -492,11 +505,6 @@ body{
                     <label class="disease-option">
                         <input type="checkbox" name="disease" value="โรคหัวใจ">
                         <span>โรคหัวใจ</span>
-                    </label>
-
-                    <label class="disease-option">
-                        <input type="checkbox" name="disease" value="โรคหลอดเลือดสมอง">
-                        <span>โรคหลอดเลือดสมอง (Stroke)</span>
                     </label>
 
                     <label class="disease-option">
@@ -542,7 +550,7 @@ body{
             </button>
 
             <p class="storage-note">
-                ข้อมูลจะถูกใช้ภายในแอปเพื่อการประเมินและติดตามผลเท่านั้น
+                ข้อมูลสาธิตใช้เพื่อการประเมินและติดตามผล โปรดอ่านรายละเอียดความยินยอมด้านบน
             </p>
 
             <div id="formMessage" class="form-message"></div>
@@ -616,6 +624,16 @@ noDiseaseCheckbox.addEventListener("change", function(){
 });
 </script>
 
+<script>
+document.getElementById('readConsent').addEventListener('click',function(){
+ const btn=this; const status=document.getElementById('consentVoiceStatus');
+ if(!('speechSynthesis' in window)){status.textContent='อุปกรณ์นี้ไม่รองรับเสียงอ่าน';return;}
+ if(speechSynthesis.speaking){speechSynthesis.cancel();btn.textContent='🔊 ฟังข้อความ';return;}
+ const u=new SpeechSynthesisUtterance(document.getElementById('consentText').innerText+' กรุณาเลือกยินยอมหรือไม่ยินยอมด้วยตนเอง');
+ u.lang='th-TH';u.rate=.86;const v=speechSynthesis.getVoices().find(x=>x.lang.startsWith('th'));if(v)u.voice=v;
+ u.onend=u.onerror=()=>{btn.textContent='🔊 ฟังข้อความ';};btn.textContent='⏹ หยุดอ่าน';speechSynthesis.speak(u);
+});
+</script>
 <script type="module" src="elderly.js"></script>
 
 </body>
